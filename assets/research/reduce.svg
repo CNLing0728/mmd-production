@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 342" width="1000" height="342">
+<title>同一段右脚支撑  /  水平漂移 mm</title><desc>左右两幅纵轴不同。第 24 帧旧版为 57.14 毫米。恢复下半身后为 34.27 毫米。新版只减键为 0.11 毫米。</desc>
+<rect x="0.00" y="0.00" width="1000.00" height="342.00" fill="#F3F7F5"/>
+<text x="25.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#172E42">同一段右脚支撑  /  水平漂移 mm</text>
+<text x="966.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">两图纵轴刻度不同</text>
+<path d="M74.00 269.00L461.00 269.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="59.00" y="276.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0</text>
+<path d="M74.00 229.25L461.00 229.25" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="59.00" y="236.25" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">15</text>
+<path d="M74.00 189.50L461.00 189.50" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="59.00" y="196.50" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">30</text>
+<path d="M74.00 149.75L461.00 149.75" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="59.00" y="156.75" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">45</text>
+<path d="M74.00 110.00L461.00 110.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="59.00" y="117.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">60</text>
+<text x="74.00" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">1</text>
+<path d="M74.00 269.00L74.00 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="168.60" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">12</text>
+<path d="M168.60 269.00L168.60 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="271.80" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">24</text>
+<path d="M271.80 269.00L271.80 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="375.00" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">36</text>
+<path d="M375.00 269.00L375.00 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="461.00" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">46</text>
+<path d="M461.00 269.00L461.00 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<path d="M271.80 269.00L271.80 110.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="8,6"/>
+<path d="M74.00 74.00L106.00 74.00" stroke="#CA3540" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="116.00" y="81.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#CA3540">旧版</text>
+<path d="M74.00 269.00L82.60 249.78L91.20 230.62L99.80 211.53L108.40 192.92L117.00 174.37L125.60 155.90L134.20 154.55L142.80 152.94L151.40 150.99L160.00 148.81L168.60 146.91L177.20 144.84L185.80 141.42L194.40 137.94L203.00 134.88L211.60 132.09L220.20 129.62L228.80 127.11L237.40 125.08L246.00 123.01L254.60 120.90L263.20 119.25L271.80 117.57L280.40 125.46L289.00 131.74L297.60 136.30L306.20 142.96L314.80 134.91L323.40 126.68L332.00 118.12L340.60 128.42L349.20 139.03L357.80 150.34L366.40 162.71L375.00 175.01L383.60 188.60L392.20 202.13L400.80 216.74L409.40 239.85L418.00 251.43L426.60 257.82L435.20 256.85L443.80 254.60L452.40 251.50L461.00 247.95" stroke="#CA3540" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6"/>
+<circle cx="271.80" cy="117.57" r="5.2" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<path d="M213.00 74.00L245.00 74.00" stroke="#B65A0B" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke-dasharray="8,6"/>
+<text x="255.00" y="81.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#B65A0B">恢复下半身</text>
+<path d="M74.00 269.00L82.60 254.51L91.20 239.83L99.80 224.99L108.40 210.10L117.00 195.07L125.60 179.93L134.20 181.02L142.80 181.60L151.40 181.80L160.00 181.75L168.60 181.07L177.20 180.36L185.80 178.20L194.40 176.32L203.00 174.52L211.60 173.30L220.20 172.71L228.80 172.57L237.40 173.05L246.00 173.95L254.60 175.23L263.20 176.58L271.80 178.19L280.40 193.09L289.00 208.29L297.60 223.71L306.20 237.06L314.80 236.25L323.40 227.12L332.00 213.19L340.60 217.93L349.20 222.20L357.80 226.36L366.40 230.84L375.00 235.30L383.60 240.59L392.20 246.05L400.80 252.21L409.40 262.84L418.00 260.31L426.60 257.82L435.20 255.72L443.80 252.79L452.40 250.26L461.00 247.95" stroke="#B65A0B" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6" stroke-dasharray="8,6"/>
+<circle cx="271.80" cy="178.19" r="5.2" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<path d="M573.00 269.00L960.00 269.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="558.00" y="276.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0</text>
+<path d="M573.00 237.20L960.00 237.20" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="558.00" y="244.20" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0.1</text>
+<path d="M573.00 205.40L960.00 205.40" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="558.00" y="212.40" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0.2</text>
+<path d="M573.00 173.60L960.00 173.60" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="558.00" y="180.60" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0.3</text>
+<path d="M573.00 141.80L960.00 141.80" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="558.00" y="148.80" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0.4</text>
+<path d="M573.00 110.00L960.00 110.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="558.00" y="117.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0.5</text>
+<text x="573.00" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">1</text>
+<path d="M573.00 269.00L573.00 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="667.60" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">12</text>
+<path d="M667.60 269.00L667.60 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="770.80" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">24</text>
+<path d="M770.80 269.00L770.80 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="874.00" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">36</text>
+<path d="M874.00 269.00L874.00 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="960.00" y="298.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">46</text>
+<path d="M960.00 269.00L960.00 274.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<path d="M770.80 269.00L770.80 110.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="8,6"/>
+<path d="M573.00 74.00L605.00 74.00" stroke="#365B9A" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="615.00" y="81.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#365B9A">新版</text>
+<path d="M573.00 269.00L581.60 230.56L590.20 162.30L598.80 268.98L607.40 165.28L616.00 229.58L624.60 206.21L633.20 237.88L641.80 209.90L650.40 228.23L659.00 208.88L667.60 219.75L676.20 161.93L684.80 202.81L693.40 226.00L702.00 268.96L710.60 212.93L719.20 268.96L727.80 255.84L736.40 211.29L745.00 259.17L753.60 182.05L762.20 259.89L770.80 233.72L779.40 161.06L788.00 248.28L796.60 268.99L805.20 208.81L813.80 199.19L822.40 268.98L831.00 244.99L839.60 268.99L848.20 268.98L856.80 268.99L865.40 268.98L874.00 268.97L882.60 268.98L891.20 226.36L899.80 222.64L908.40 181.67L917.00 230.22L925.60 248.01L934.20 268.98L942.80 258.28L951.40 268.98L960.00 268.98" stroke="#365B9A" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6"/>
+<circle cx="770.80" cy="233.72" r="5.2" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<path d="M712.00 74.00L744.00 74.00" stroke="#00796F" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke-dasharray="8,6"/>
+<text x="754.00" y="81.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#00796F">收紧容差</text>
+<path d="M573.00 269.00L581.60 268.98L590.20 254.73L598.80 268.98L607.40 252.02L616.00 268.98L624.60 268.98L633.20 268.99L641.80 268.99L650.40 268.97L659.00 268.98L667.60 268.99L676.20 268.96L684.80 268.98L693.40 268.98L702.00 268.96L710.60 268.99L719.20 268.96L727.80 268.98L736.40 268.99L745.00 268.98L753.60 268.97L762.20 268.97L770.80 268.97L779.40 256.40L788.00 268.99L796.60 268.99L805.20 268.98L813.80 268.98L822.40 268.98L831.00 268.99L839.60 268.99L848.20 268.98L856.80 268.99L865.40 268.98L874.00 268.97L882.60 268.98L891.20 268.96L899.80 245.56L908.40 268.99L917.00 268.99L925.60 268.99L934.20 268.98L942.80 268.99L951.40 268.98L960.00 268.98" stroke="#00796F" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6" stroke-dasharray="8,6"/>
+<circle cx="770.80" cy="268.97" r="5.2" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<text x="501.00" y="328.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">Blender 第 1–46 帧　·　竖虚线为第 24 帧　·　均未做平滑</text>
+</svg>

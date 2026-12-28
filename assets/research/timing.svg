@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 316" width="1000" height="316">
+<title>左袖与裙面  /  命中的采样时刻数</title><desc>每格分母为 153。原时机修正峰值 8 度没有命中，整体提前 1 帧有 1 个时刻命中。16 度提前 4 帧有 4 个时刻命中。</desc>
+<rect x="0.00" y="0.00" width="1000.00" height="316.00" fill="#F3F7F5"/>
+<text x="25.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#172E42">左袖与裙面  /  命中的采样时刻数</text>
+<text x="967.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">83–121 帧  ·  每 1/4 帧取样  ·  每组 153 次</text>
+<text x="25.00" y="106.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="22" text-anchor="start" fill="#172E42">原时机</text>
+<text x="25.00" y="135.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="start" fill="#435F71">改峰值角度</text>
+<rect x="155.00" y="94.00" width="64.00" height="43.00" fill="#F6D2C9"/>
+<text x="187.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">−8°</text>
+<text x="187.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#A33025">31</text>
+<rect x="223.00" y="94.00" width="64.00" height="43.00" fill="#F6D2C9"/>
+<text x="255.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">0°</text>
+<text x="255.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#A33025">18</text>
+<rect x="291.00" y="94.00" width="64.00" height="43.00" fill="#F6D2C9"/>
+<text x="323.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">2°</text>
+<text x="323.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#A33025">15</text>
+<rect x="359.00" y="94.00" width="64.00" height="43.00" fill="#F6D2C9"/>
+<text x="391.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">4°</text>
+<text x="391.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#A33025">10</text>
+<rect x="427.00" y="94.00" width="64.00" height="43.00" fill="#FBE5CC"/>
+<text x="459.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">6°</text>
+<text x="459.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#B65A0B">6</text>
+<rect x="495.00" y="94.00" width="64.00" height="43.00" fill="#E0F0E8"/>
+<text x="527.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">8°</text>
+<text x="527.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="563.00" y="94.00" width="64.00" height="43.00" fill="#E0F0E8"/>
+<text x="595.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">10°</text>
+<text x="595.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="631.00" y="94.00" width="64.00" height="43.00" fill="#E0F0E8"/>
+<text x="663.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">12°</text>
+<text x="663.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="699.00" y="94.00" width="64.00" height="43.00" fill="#E0F0E8"/>
+<text x="731.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">14°</text>
+<text x="731.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="767.00" y="94.00" width="64.00" height="43.00" fill="#E0F0E8"/>
+<text x="799.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">16°</text>
+<text x="799.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="835.00" y="94.00" width="64.00" height="43.00" fill="#E0F0E8"/>
+<text x="867.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">18°</text>
+<text x="867.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="903.00" y="94.00" width="64.00" height="43.00" fill="#E0F0E8"/>
+<text x="935.00" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">20°</text>
+<text x="935.00" y="124.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<path d="M25.00 155.00L975.00 155.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="25.00" y="196.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="22" text-anchor="start" fill="#172E42">改时机</text>
+<text x="25.00" y="231.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="22" text-anchor="start" fill="#00796F">G　8°</text>
+<text x="25.00" y="282.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="22" text-anchor="start" fill="#365B9A">E　16°</text>
+<text x="198.35" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">提前 6</text>
+<text x="198.35" y="233.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="18" text-anchor="middle" fill="#435F71">未测</text>
+<rect x="155.00" y="255.00" width="86.70" height="43.00" fill="#F6D2C9"/>
+<text x="198.35" y="246.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71"></text>
+<text x="198.35" y="285.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#A33025">11</text>
+<text x="289.05" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">提前 4</text>
+<text x="289.05" y="233.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="18" text-anchor="middle" fill="#435F71">未测</text>
+<rect x="245.70" y="255.00" width="86.70" height="43.00" fill="#FBE5CC"/>
+<text x="289.05" y="246.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71"></text>
+<text x="289.05" y="285.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#B65A0B">4</text>
+<rect x="336.40" y="204.00" width="86.70" height="43.00" fill="#FBE5CC"/>
+<text x="379.75" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">提前 2</text>
+<text x="379.75" y="234.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#B65A0B">6</text>
+<rect x="336.40" y="255.00" width="86.70" height="43.00" fill="#E0F0E8"/>
+<text x="379.75" y="246.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71"></text>
+<text x="379.75" y="285.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="427.10" y="204.00" width="86.70" height="43.00" fill="#FBE5CC"/>
+<text x="470.45" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">提前 1</text>
+<text x="470.45" y="234.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#B65A0B">1</text>
+<text x="470.45" y="284.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="18" text-anchor="middle" fill="#435F71">未测</text>
+<rect x="517.80" y="204.00" width="86.70" height="43.00" fill="#E0F0E8"/>
+<text x="561.15" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">原时机</text>
+<text x="561.15" y="234.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="517.80" y="255.00" width="86.70" height="43.00" fill="#E0F0E8"/>
+<text x="561.15" y="246.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71"></text>
+<text x="561.15" y="285.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="608.50" y="204.00" width="86.70" height="43.00" fill="#E0F0E8"/>
+<text x="651.85" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">推迟 1</text>
+<text x="651.85" y="234.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<text x="651.85" y="284.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="18" text-anchor="middle" fill="#435F71">未测</text>
+<rect x="699.20" y="204.00" width="86.70" height="43.00" fill="#E0F0E8"/>
+<text x="742.55" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">推迟 2</text>
+<text x="742.55" y="234.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<rect x="699.20" y="255.00" width="86.70" height="43.00" fill="#E0F0E8"/>
+<text x="742.55" y="246.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71"></text>
+<text x="742.55" y="285.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<text x="833.25" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">推迟 4</text>
+<text x="833.25" y="233.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="18" text-anchor="middle" fill="#435F71">未测</text>
+<rect x="789.90" y="255.00" width="86.70" height="43.00" fill="#E0F0E8"/>
+<text x="833.25" y="246.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71"></text>
+<text x="833.25" y="285.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#00796F">0</text>
+<text x="923.95" y="195.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">推迟 6</text>
+<text x="923.95" y="233.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="18" text-anchor="middle" fill="#435F71">未测</text>
+<rect x="880.60" y="255.00" width="86.70" height="43.00" fill="#FBE5CC"/>
+<text x="923.95" y="246.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71"></text>
+<text x="923.95" y="285.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#B65A0B">1</text>
+</svg>

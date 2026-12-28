@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提裙下台阶 · 验算鞋底和抓点</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143346;--muted:#4a616d;--a:#076b62;--b:#a44518;--m:#693992;--bg:#eff5f4;--edge:#c4d6d5}
+body{margin:0;background:#e6efed;color:var(--ink);font:16px/1.67 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:1100px;margin:22px auto;background:white}
+header,article,footer{padding:24px clamp(18px,4vw,44px)}
+header{border-top:5px solid #55c3aa;background:var(--ink);color:white}
+small{font-size:13px;letter-spacing:1px;color:#a1e6d6;font-weight:700}
+h1,h2,h3,p,figure{margin:0}
+h1{font:bold clamp(27px,4vw,42px)/1.4 "Noto Serif SC",SimSun,serif;margin:6px 0}
+header p{max-width:54em;color:#d7e9ee;font-size:15px}
+h2{font-size:21px;line-height:1.5;margin-bottom:6px}
+h2 span{font:600 14px Arial;color:var(--a);letter-spacing:1px;border-bottom:2px solid #55c3aa;margin-right:12px}
+h3{font-size:16px;color:var(--a)}
+article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.lead,figcaption,.aside,details,footer{font-size:14px;color:var(--muted)}
+.lead{min-height:52px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{background:white;border:1px solid #799d9c;color:var(--ink);padding:7px 11px;font:inherit;font-size:14px;border-radius:4px;cursor:pointer;min-height:40px}
+button[aria-pressed=true],button:hover{background:var(--a);color:white;border-color:var(--a)}
+:focus-visible{outline:3px solid #e58c3a;outline-offset:3px}
+figure{background:var(--bg);padding:10px 12px}
+svg{display:block;width:100%;height:auto;max-height:312px}
+svg text{font-family:"Microsoft YaHei",sans-serif;font-weight:600}
+figcaption{padding:8px 4px 2px;min-height:54px}
+label{display:grid;grid-template-columns:5.3em minmax(35px,1fr) 4.6em;align-items:center;gap:10px;font-size:14px;margin-top:7px}
+input{accent-color:var(--a);cursor:pointer;width:100%;margin:0;height:33px;min-width:30px}
+output{text-align:right;font-weight:700}
+.read{border-top:1px solid var(--edge);padding:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px;gap:5px}
+.read span{font-size:13px;color:var(--muted)}
+.read b{display:block;font:600 20px/1.6 Arial;color:var(--ink);font-variant-numeric:tabular-nums}
+.result{border-left:4px solid var(--a);background:#edf7f4;font-size:15px;padding:10px 13px;min-height:68px}
+.result.warn{border-color:var(--b);background:#fdf4eb}
+.aside{margin:15px 0 6px}
+details{border-top:1px solid var(--edge);margin-top:16px;padding-top:11px}
+details p{margin:8px 0}
+summary{cursor:pointer;font-size:15px;color:var(--ink);font-weight:bold}
+a{color:var(--a);text-underline-offset:3px}
+footer{border-top:1px solid var(--edge);padding-block:16px}
+footer p+p{margin-top:8px}
+footer a{display:inline-block;margin-right:12px}
+@media(max-width:825px){main{margin:0}article{grid-template-columns:1fr}.lead,figcaption{min-height:auto}section+section{border-top:2px solid var(--a);padding-top:16px}}
+@media(max-width:440px){small{font-size:12px}.read b{font-size:17px}figure{padding:7px 6px}.lead,label,figcaption{font-size:13px}nav{gap:5px}button{padding:6px 8px}h2{font-size:19px}label{gap:3px}svg text{font-size:17px}}
+@media print{body{background:#fff}main{margin:0}header{background:white;color:var(--ink)}header p,small{color:var(--muted)}article{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}header,article,footer{padding:10px}nav,details,input{display:none}section+section{border:none;padding:0}label{display:flex;justify-content:space-between}.read b{font-size:15px}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><small>MMD PRODUCTION　/　全身动作推演</small>
+<h1>提裙下台阶</h1>
+<p>她抓住一条褶，右脚先下一级，站稳后抬眼回应。先用两个平面算例找出不可能的姿势，再回到角色看动作。所有尺寸都是教学假设，单位为毫米。</p>
+</header>
+<article>
+<section>
+<h2><span>01</span>鞋尖过去了，鞋底呢？</h2>
+<p class="lead">按“刚好接触”。跟点和趾点都离阶沿很远，鞋底中段已经碰到了。继续推近，鞋底会切进上阶。</p>
+<nav id="shoeButtons" aria-label="鞋底预设"><button data-p="0">原位置</button><button data-p="13">刚好接触</button><button data-p="26">中段穿入</button></nav>
+<figure><svg id="shoe" viewBox="0 0 400 275" role="img" aria-label="平面鞋底与阶沿的最短距离"></svg>
+<figcaption>深色区域是上一级台阶的截面。实线表示鞋底，虚线表示原位置。橙色粗段表示与台阶内部重叠的部分。</figcaption></figure>
+<label>向台阶推近<input type="range" id="push" min="-24" max="36" value="0" step="1"><output for="push" id="pv"></output></label>
+<div class="read"><span>跟点至阶沿<b id="heel"></b></span><span>趾点至阶沿<b id="toe"></b></span><span>鞋底至台阶<b id="gap"></b></span></div>
+<p class="result" aria-live="polite" id="foot"></p>
+<p class="aside">跟点、趾点两列量到阶沿这个角点。第三列量整条鞋底到上阶实体的距离。在本例的移动范围内，两者分离时，鞋底到实体的最近点落在阶沿。相交时距离记为零。</p>
+<details><summary>怎么算最近点</summary>
+<p>阶沿是原点。跟点 A = (−55, 37)，趾点 B = (149, −48)。鞋底两端一起沿 (−5, −12)/13 移动。把原点投影到直线 AB 上，再将投影限制在线段内。</p>
+<p>令 v = B − A，t = clamp(−A·v / (v·v), 0, 1)，最近点为 A + tv。本例 t = 65/221，初始位置为 (5, 12)。向内推进 13 毫米正好接触。穿入后另解线段与半平面 X ≤ 0、Z ≤ 0 的重合区间。</p>
+<p>只画上阶。未检验下一阶、侧边、鞋跟形状、厚底、网格变形或未采样的中间姿势。</p>
+</details>
+</section>
+<section>
+<h2><span>02</span>手能到，布能到吗？</h2>
+<p class="lead">按“布太短”或“手够不到”。同一个抓点要同时满足肩到腕的距离与腰头到褶口的可用布长。</p>
+<nav id="armButtons" aria-label="提裙预设"><button data-g="210,200,300">原位置</button><button data-g="250,200,300">布太短</button><button data-g="160,250,300">手够不到</button></nav>
+<figure><svg id="grip" viewBox="0 0 400 330" role="img" aria-label="侧视肩肘腕的几何解与布长限制"></svg>
+<figcaption>绿色折线表示手臂，紫色虚线是腰到抓点的直线。圆弧标出可用布长。橙色显示超限部分。未模拟褶皱。</figcaption></figure>
+<label>抓点前伸 X<input type="range" id="x" min="80" max="340" value="210" step="1"><output for="x" id="xv"></output></label>
+<label>低于腰头 Y<input type="range" id="y" min="120" max="300" value="200" step="1"><output for="y" id="yv"></output></label>
+<label>可用布长 L<input type="range" id="length" min="220" max="400" value="300" step="1"><output for="length" id="lv"></output></label>
+<div class="read"><span>肩腕距离<b id="reach"></b></span><span>腰到抓点<b id="cloth"></b></span><span>屈肘角<b id="elbow"></b></span></div>
+<p class="result" aria-live="polite" id="hand"></p>
+<p class="aside" id="suggest"></p>
+<details><summary>为什么两条线都要看</summary>
+<p>肩位于腰上 370，腕位于抓点后 30、上 80，肩腕距离 d = √((X−30)² + (Y+290)²)。臂长 300 与 250。在无拉伸、无关节限位的平面假设下，50 ≤ d ≤ 550 才有解。肘角由余弦定理求出，直臂为 0°，图中只画一种弯曲方向。</p>
+<p>腰到抓点的直线长 c = √(X² + Y²)，布料路径至少要有这么长。这里选沿低伸长方向的一条材料线。布绕过膝盖、卡在两层之间或腰头跟着移动时要重新测。真实手指的夹持厚度和手腕姿态也会缩小可行范围。</p>
+</details>
+</section></article>
+<footer><h3>回到实际模型</h3>
+<p>先关外裙层查骨盆、膝尖和鞋底，再查掌心里的抓点、邻片、后摆与袖口。提起时看抓点，松开后看余摆。常速复看时，确认回应来人的视线和表情依然清楚。以上尺寸与姿势均为几何推演，未采集角色下楼数据。</p>
+<p><a href="../references/theory-step.md">阅读完整案例</a><a href="../references/surface-audit.md">量真实网格</a><a href="../references/theory-sources.md">文献 R51–R55</a><a href="rigid-cloth.html">检查刚体覆盖</a></p>
+</footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,read=id=>Number($(id).value);
+const ink="#143346",teal="#00685f",rust="#aa4117",purple="#693992",muted="#56747a";
+const f=n=>n.toFixed(2),hypot=Math.hypot;
+function line(a,b,c,w=2,d=""){
+ return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" stroke-linecap="round"/>'
+}
+function dot(p,c,r=5){
+ return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="white" stroke="'+c+'" stroke-width="3"/>'
+}
+function label(p,txt,c=ink,anchor="start"){
+ return '<text x="'+p[0]+'" y="'+p[1]+'" fill="'+c+'" font-size="15" text-anchor="'+anchor+'">'+txt+'</text>'
+}
+const plus=(a,b,u=1)=>[a[0]+b[0]*u,a[1]+b[1]*u];
+const diff=(a,b)=>plus(a,b,-1);
+const blend=(a,b,t)=>plus(a,diff(b,a),t);
+const bound=(n,a,b)=>Math.max(a,Math.min(n,b));
+function shoeGeometry(p){
+ const A=plus([-55,37],[-5/13,-12/13],p),B=plus([149,-48],[-5/13,-12/13],p),v=diff(B,A);
+ const t=bound(-(A[0]*v[0]+A[1]*v[1])/(v[0]**2+v[1]**2),0,1);
+ const P=blend(A,B,t);
+ const atZ=-A[1]/v[1],atX=-A[0]/v[0];
+ const hits=atX-atZ>1e-10,contact=Math.abs(atZ-atX)<1e-10;
+ return {A,B,P,t,hits,contact,gap:hits||contact?0:hypot(...P),overlap:hits?[blend(A,B,atZ),blend(A,B,atX)]:null}
+}
+function foot(){
+ const p=read("push"),s=shoeGeometry(p),o=[134,120];
+ const xy=q=>plus(o,[q[0],-q[1]],1.39);
+ const initial=shoeGeometry(0),A=xy(s.A),B=xy(s.B),P=xy(s.P),c=s.hits||s.contact?rust:teal;
+ let out='<path d="M10 120H134V264H10Z" fill="#c4d9d6" stroke="#759899" stroke-width="1.4"/>';
+ out+=line(xy(initial.A),xy(initial.B),muted,2,"6 5");
+ out+=line(A,B,teal,4);
+ if(s.overlap)out+=line(xy(s.overlap[0]),xy(s.overlap[1]),rust,7);
+ else out+=line(o,P,c,2.5);
+ out+=dot(o,ink)+dot(A,teal)+dot(B,teal)+dot(P,c,3.7);
+ out+=label(plus(A,[-6,-15]),"跟点",ink,"middle")+label(plus(B,[5,-14]),"趾点",ink,"middle");
+ out+=label([50,146],"阶沿",ink)+line([90,141],plus(o,[-5,3]),ink,1.2);
+ out+=label([28,230],"上阶截面",muted);
+ out+=line(plus(P,[5,-6]),[220,58],c,1.4,"5 4");
+ out+=label([219,49],s.hits?"中段穿入":s.contact?"中段接触":"间距 "+f(s.gap)+" mm",c);
+ $("shoe").innerHTML=out;
+ set("pv",p+" mm");set("heel",f(hypot(...s.A)));set("toe",f(hypot(...s.B)));set("gap",f(s.gap));
+ $("foot").classList.toggle("warn",s.hits||s.contact);
+ set("foot",s.hits?"鞋底中段进入上阶。距离为零，还要另测相交范围。":s.contact?"鞋底中段刚好触及阶沿。此时跟点和趾点都没有碰到阶沿。":"鞋底与阶沿还隔 "+f(s.gap)+" mm。最近点位于从跟到趾约 "+(s.t*100).toFixed(1)+"% 处。");
+ for(const t of $("shoeButtons").children)t.setAttribute("aria-pressed",String(+t.dataset.p===p))
+}
+function armGeometry(x,y,L){
+ // Positive vertical axis points down in diagram coordinates.
+ const S=[0,-370],W=[x-30,y-80],G=[x,y],O=[0,0],u=diff(W,S),d=hypot(...u),c=hypot(...G);
+ const d2=u[0]**2+u[1]**2;
+ const ok=d2>=50**2&&d2<=550**2,cloth=x*x+y*y<=L*L;
+ const dest=blend(S,W,bound(d,50,550)/d),w=diff(dest,S),D=hypot(...w);
+ const offset=(300**2-250**2+D**2)/(2*D);
+ const h=Math.sqrt(Math.max(0,300**2-offset**2));
+ const E=plus(blend(S,dest,offset/D),[-w[1],w[0]],h/D);
+ const flex=ok?Math.acos(bound((d2-300**2-250**2)/(2*300*250),-1,1))*180/Math.PI:null;
+ const limit=y>L||y+290>550?null:Math.min(340,Math.sqrt(L*L-y*y),30+Math.sqrt(550**2-(y+290)**2));
+ return {S,W,G,O,d,c,ok,cloth,dest,E,flex,limit:limit!==null&&limit>=80?Math.floor(limit):null}
+}
+function hand(){
+ const x=read("x"),y=read("y"),L=read("length"),q=armGeometry(x,y,L);
+ const xy=p=>plus([161,166],p,.382);
+ const [O,G,S,E,W,D]=[q.O,q.G,q.S,q.E,q.W,q.dest].map(xy);
+ const r=.382*L;
+ let out='<path d="M'+(O[0]+r)+' '+O[1]+' A '+r+' '+r+' 0 0 1 '+(O[0]-r*.5)+' '+(O[1]+r*Math.sqrt(.75))+'" stroke="#9161b5" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>';
+ out+=line(S,O,"#98b4b4",3,"4 5")+line(O,G,purple,3,"6 4");
+ if(!q.cloth)out+=line(xy(blend(q.O,q.G,L/q.c)),G,rust,6);
+ out+=line(S,E,teal,5)+line(E,D,teal,5);
+ if(!q.ok)out+=line(D,W,rust,6)+dot(D,rust,3);
+ out+=line(W,G,ink,2)+dot(S,teal)+dot(E,teal)+dot(W,q.ok?teal:rust)+dot(G,q.cloth?purple:rust)+dot(O,purple);
+ out+=label(plus(S,[13,5]),"肩")+label(plus(E,[-12,-8]),"肘",teal,"end");
+ out+=label([16,178],"腰部固定点",purple)+line([108,173],plus(O,[-8,0]),purple,1,"4 4");
+ out+=label(plus(W,[13,-4]),q.ok?"腕":"腕目标",q.ok?ink:rust)+label(plus(G,[12,14]),"抓点",q.cloth?purple:rust);
+ $("grip").innerHTML=out;
+ for(const [k,v] of [["xv",x],["yv",y],["lv",L]])set(k,v+" mm");
+ set("reach",f(q.d));set("cloth",f(q.c));set("elbow",q.ok?f(q.flex)+"°":"无解");
+ const notes=[];
+ if(!q.ok)notes.push("腕点超出手臂 "+f(q.d-550)+" mm");
+ if(!q.cloth)notes.push("布至少短 "+f(q.c-L)+" mm");
+ $("hand").classList.toggle("warn",notes.length!==0);
+ set("hand",notes.length?notes.join("，")+"。":"手臂可达，布长比直线多 "+f(L-q.c)+" mm。仍要复查绕膝路径、肘向和手指接触。");
+ set("suggest",q.limit===null?"只收回手臂仍无法在当前范围内满足两项条件。可以减小 Y、换抓点或调整肩带。":"保持 Y 和布长不变，在这里的整数档位中，X 最大为 "+q.limit+" mm。"+(x>q.limit?"至少向内收 "+(x-q.limit)+" mm，再看袖口和腰头。":"取到极限时仍要给姿势变化留空间。"));
+ for(const t of $("armButtons").children)t.setAttribute("aria-pressed",String(t.dataset.g===[x,y,L].join(",")))
+}
+$("push").oninput=foot;
+for(const key of ["x","y","length"])$(key).oninput=hand;
+for(const btn of $("shoeButtons").children)btn.onclick=()=>{$("push").value=btn.dataset.p;foot()};
+for(const btn of $("armButtons").children)btn.onclick=()=>{
+ const values=btn.dataset.g.split(",");["x","y","length"].forEach((k,i)=>$(k).value=values[i]);hand()
+};
+foot();hand()
+</script>
+</html>

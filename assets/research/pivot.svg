@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 357" width="1000" height="357">
+<title>提跟时的水平偏移  /  mm</title><desc>原动作第 19–25 帧左踝移动约 19.27 毫米，前掌仅偏移约 0.57 毫米。另将中心骨平移 10 毫米后，前掌偏移读数达到 10 毫米。</desc>
+<rect x="0.00" y="0.00" width="1000.00" height="357.00" fill="#F3F7F5"/>
+<text x="25.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#172E42">提跟时的水平偏移  /  mm</text>
+<path d="M367.00 30.00L399.00 30.00" stroke="#365B9A" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="409.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#365B9A">踝点</text>
+<path d="M492.00 30.00L524.00 30.00" stroke="#B65A0B" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="534.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#B65A0B">整底</text>
+<path d="M612.00 30.00L644.00 30.00" stroke="#00796F" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="654.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#00796F">前掌</text>
+<path d="M735.00 30.00L767.00 30.00" stroke="#CA3540" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke-dasharray="8,6"/>
+<text x="777.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#CA3540">加平移后的前掌</text>
+<path d="M75.00 272.00L885.00 272.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="60.00" y="279.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">0</text>
+<path d="M75.00 222.00L885.00 222.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="60.00" y="229.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">5</text>
+<path d="M75.00 172.00L885.00 172.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="60.00" y="179.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">10</text>
+<path d="M75.00 122.00L885.00 122.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="60.00" y="129.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">15</text>
+<path d="M75.00 72.00L885.00 72.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="60.00" y="79.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="end" fill="#435F71">20</text>
+<text x="75.00" y="301.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">19</text>
+<path d="M75.00 272.00L75.00 277.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="210.00" y="301.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">20</text>
+<path d="M210.00 272.00L210.00 277.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="345.00" y="301.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">21</text>
+<path d="M345.00 272.00L345.00 277.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="480.00" y="301.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">22</text>
+<path d="M480.00 272.00L480.00 277.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="615.00" y="301.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">23</text>
+<path d="M615.00 272.00L615.00 277.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="750.00" y="301.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">24</text>
+<path d="M750.00 272.00L750.00 277.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="885.00" y="301.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="20" text-anchor="middle" fill="#435F71">25</text>
+<path d="M885.00 272.00L885.00 277.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<path d="M75.00 272.00L210.00 262.66L345.00 237.36L480.00 199.99L615.00 155.82L750.00 112.42L885.00 79.34" stroke="#365B9A" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+<circle cx="75.00" cy="272.00" r="5.6" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<circle cx="210.00" cy="262.66" r="5.6" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<circle cx="345.00" cy="237.36" r="5.6" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<circle cx="480.00" cy="199.99" r="5.6" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<circle cx="615.00" cy="155.82" r="5.6" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<circle cx="750.00" cy="112.42" r="5.6" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<circle cx="885.00" cy="79.34" r="5.6" fill="#365B9A" stroke="white" stroke-width="1.6"/>
+<text x="965.00" y="84.34" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="end" fill="#365B9A">19.27</text>
+<path d="M75.00 272.00L210.00 268.54L345.00 260.14L480.00 249.90L615.00 240.43L750.00 233.31L885.00 229.09" stroke="#B65A0B" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+<circle cx="75.00" cy="272.00" r="5.6" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<circle cx="210.00" cy="268.54" r="5.6" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<circle cx="345.00" cy="260.14" r="5.6" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<circle cx="480.00" cy="249.90" r="5.6" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<circle cx="615.00" cy="240.43" r="5.6" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<circle cx="750.00" cy="233.31" r="5.6" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<circle cx="885.00" cy="229.09" r="5.6" fill="#B65A0B" stroke="white" stroke-width="1.6"/>
+<text x="965.00" y="234.09" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="end" fill="#B65A0B">4.29</text>
+<path d="M75.00 272.00L210.00 271.11L345.00 269.17L480.00 267.23L615.00 266.35L750.00 267.58L885.00 272.00" stroke="#00796F" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+<circle cx="75.00" cy="272.00" r="5.6" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<circle cx="210.00" cy="271.11" r="5.6" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<circle cx="345.00" cy="269.17" r="5.6" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<circle cx="480.00" cy="267.23" r="5.6" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<circle cx="615.00" cy="266.35" r="5.6" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<circle cx="750.00" cy="267.58" r="5.6" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<circle cx="885.00" cy="272.00" r="5.6" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<text x="965.00" y="279.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="end" fill="#00796F">0.00</text>
+<path d="M75.00 272.00L210.00 255.17L345.00 238.11L480.00 221.03L615.00 204.22L750.00 187.86L885.00 172.00" stroke="#CA3540" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" stroke-dasharray="8,6"/>
+<circle cx="75.00" cy="272.00" r="5.6" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<circle cx="210.00" cy="255.17" r="5.6" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<circle cx="345.00" cy="238.11" r="5.6" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<circle cx="480.00" cy="221.03" r="5.6" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<circle cx="615.00" cy="204.22" r="5.6" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<circle cx="750.00" cy="187.86" r="5.6" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<circle cx="885.00" cy="172.00" r="5.6" fill="#CA3540" stroke="white" stroke-width="1.6"/>
+<text x="965.00" y="179.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="end" fill="#CA3540">10.00</text>
+<circle cx="615.00" cy="266.35" r="8" fill="#00796F" stroke="white" stroke-width="1.6"/>
+<text x="485.00" y="338.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#435F71">Blender 帧号　·　绿色大圆点标出前掌最大水平偏移 0.57 mm</text>
+</svg>

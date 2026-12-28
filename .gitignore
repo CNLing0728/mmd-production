@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.blend*
+*.pmx
+*.pmd
+*.vmd
+*.vrm
+*.mp4
+*.wav
+*.zip
+my-project/

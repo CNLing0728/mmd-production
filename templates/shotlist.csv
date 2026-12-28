@@ -1,0 +1,6 @@
+shot,start_frame,end_frame,fps,shot_size,camera_move,action_blocking,face_lips,stage_props,light_fx,audio_marker,transition_out,qa_note
+S01,0,120,30,WS,正面全身缓推,角色站位与起手,微笑/首拍对口型,完整舞台,轮廓光拉开背景,0-4s intro,cut,"脚底接地; 双手最高点留边"
+S02,121,270,30,MS,斜前方中景沿挥手横移,上半身主舞段,自然表情与元音口型,中景表演区,主光照清眼睛(0.5-1H),4-9s verse,cut,"避免手掌挡脸"
+S03,271,420,30,WS,转身前切回全身短弧跟拍,大幅转身与走位,视线先于转头,舞台柱子避让,均衡柔光辅光(1/3),9-14s pre-chorus,cut,"查发尾/衣摆/重心无穿模"
+S04,421,570,30,CU,重拍切低FOV近景(14-22度)慢推,核心情感表达,换气眨眼与特写口型,背景虚化,眼神高光稳定,14-19s chorus,cut,"景深不虚掉嘴部; 无大鼻子畸变"
+S05,571,720,30,WS,拉回全身末姿Moving Hold,收尾定格与缓冲,收尾微笑回放松态,全景纵深,灯光随尾音收束,19-24s outro,fade,"保留完整尾音不吞帧"

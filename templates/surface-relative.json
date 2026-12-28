@@ -1,0 +1,83 @@
+{
+  "mesh": "SoleProbe",
+  "metres_per_unit": 1,
+  "regions": {
+    "鞋底固定点": {
+      "indices": [
+        0
+      ]
+    },
+    "鞋底偏移点": {
+      "indices": [
+        1
+      ]
+    },
+    "夹持基准点": {
+      "mesh": "HemProbe",
+      "indices": [
+        0
+      ]
+    },
+    "折边标记点": {
+      "mesh": "HemProbe",
+      "indices": [
+        1
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "region": "鞋底固定点",
+      "start": 1,
+      "end": 3
+    }
+  ],
+  "relative_contacts": [
+    {
+      "region": "鞋底固定点",
+      "reference": "Turntable",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "start": 1,
+      "end": 3
+    },
+    {
+      "region": "鞋底偏移点",
+      "reference": "Turntable",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "start": 1,
+      "end": 3
+    },
+    {
+      "region": "夹持基准点",
+      "reference": "GripRig",
+      "bone": "Palm",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "start": 1,
+      "end": 3
+    },
+    {
+      "region": "折边标记点",
+      "reference": "GripRig",
+      "bone": "Palm",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "start": 1,
+      "end": 3
+    }
+  ]
+}

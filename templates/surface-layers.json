@@ -1,0 +1,9 @@
+{
+  "mesh": "ContactMesh",
+  "metres_per_unit": 1,
+  "regions": {
+    "内层": {"groups": ["Skirt"], "min_weight": 0.5},
+    "外层": {"mesh": "OuterLayer", "indices": [0, 1, 2]}
+  },
+  "pairs": [["内层", "外层"]]
+}

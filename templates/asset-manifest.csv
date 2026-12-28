@@ -1,0 +1,8 @@
+id,type,title,author,source_url,local_path,license_terms,commercial_allowed,modify_allowed,redistribute_allowed,credit_text,sha256,notes
+MODEL-001,PMX,"[模型名]","[作者]","[来源]","00_source/model.pmx","[ReadMe摘要]","[Y/N/问作者]","[Y/N]","[Y/N]","[署名文本]","[hash]","[标准骨语言/morph/物理]"
+MOTION-001,VMD,"[动作名]","[作者]","[来源]","00_source/motion.vmd","[ReadMe摘要]","[Y/N]","[Y/N]","[Y/N]","[署名文本]","[hash]","[身体轨道/是否相机/帧数]"
+FACE-001,VMD,"[表情或口型]","[作者]","[来源]","00_source/face.vmd","[ReadMe摘要]","[Y/N]","[Y/N]","[Y/N]","[署名文本]","[hash]","[morph]"
+STAGE-001,PMX,"[舞台名]","[作者]","[来源]","00_source/stage.pmx","[ReadMe摘要]","[Y/N]","[Y/N]","[Y/N]","[署名文本]","[hash]","[配件/贴图]"
+FX-001,MME,"[效果名/版本]","[作者]","[来源]","00_source/fx/","[ReadMe摘要]","[Y/N]","[Y/N]","[Y/N]","[署名文本]","[hash]","[适用渲染分支/槽位]"
+AUDIO-001,WAV/Audio,"[曲名]","[作者/演唱]","[来源]","00_source/bgm.wav","[条款]","[Y/N]","[Y/N]","[Y/N]","[署名文本]","[hash]","[时长/采样率]"
+FONT-001,Font,"[字体名]","[作者]","[来源]","00_source/font.ttf","[条款]","[Y/N]","[N/A]","[Y/N]","[署名文本]","[hash]","[字幕]"

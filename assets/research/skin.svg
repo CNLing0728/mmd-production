@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 283" width="1000" height="283">
+<title>中心环面积  /  占初始值</title><desc>原实验室的膝部示意环，屈曲 90° 并扭转 120°，比较三维面积与投影。</desc>
+<rect x="0.00" y="0.00" width="1000.00" height="283.00" fill="#F3F7F5"/>
+<text x="25.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#172E42">中心环面积  /  占初始值</text>
+<path d="M585.00 30.00L617.00 30.00" stroke="#00796F" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="627.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#00796F">三维环面积</text>
+<path d="M798.00 30.00L830.00 30.00" stroke="#365B9A" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+<text x="840.00" y="37.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="21" text-anchor="start" fill="#365B9A">投影面积</text>
+<path d="M212.00 61.00L212.00 241.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"/>
+<text x="212.00" y="268.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#435F71">0%</text>
+<path d="M370.00 61.00L370.00 241.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"/>
+<text x="370.00" y="268.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#435F71">25%</text>
+<path d="M528.00 61.00L528.00 241.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"/>
+<text x="528.00" y="268.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#435F71">50%</text>
+<path d="M686.00 61.00L686.00 241.00" stroke="#CEDBD9" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"/>
+<text x="686.00" y="268.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#435F71">75%</text>
+<path d="M844.00 61.00L844.00 241.00" stroke="#435F71" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="8,6"/>
+<text x="844.00" y="268.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="500" font-size="19" text-anchor="middle" fill="#435F71">100%</text>
+<text x="186.00" y="96.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="22" text-anchor="end" fill="#172E42">LBS</text>
+<rect x="212.00" y="70.00" width="176.96" height="16.00" fill="#00796F"/>
+<text x="400.96" y="85.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#00796F">28%</text>
+<rect x="212.00" y="92.00" width="113.76" height="16.00" fill="#365B9A"/>
+<text x="337.76" y="107.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#365B9A">18%</text>
+<text x="186.00" y="157.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="22" text-anchor="end" fill="#172E42">DQS</text>
+<rect x="212.00" y="131.00" width="632.00" height="16.00" fill="#00796F"/>
+<text x="856.00" y="146.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#00796F">100%</text>
+<rect x="212.00" y="153.00" width="562.48" height="16.00" fill="#365B9A"/>
+<text x="786.48" y="168.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#365B9A">89%</text>
+<text x="186.00" y="218.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="600" font-size="22" text-anchor="end" fill="#172E42">扭转骨与修形</text>
+<rect x="212.00" y="192.00" width="650.96" height="16.00" fill="#00796F"/>
+<text x="874.96" y="207.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#00796F">103%</text>
+<rect x="212.00" y="214.00" width="650.96" height="16.00" fill="#365B9A"/>
+<text x="874.96" y="229.00" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, PingFang SC, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#365B9A">103%</text>
+</svg>

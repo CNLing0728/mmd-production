@@ -1,0 +1,49 @@
+{
+  "mesh": "ContactMesh",
+  "ground_z": 0,
+  "metres_per_unit": 1,
+  "regions": {
+    "裙面": {
+      "groups": [
+        "Skirt"
+      ],
+      "min_weight": 0.5
+    },
+    "腿部": {
+      "materials": [
+        "Leg"
+      ]
+    },
+    "支撑点": {
+      "indices": [
+        6,
+        7
+      ],
+      "box": [
+        [
+          -1,
+          -1,
+          -0.01
+        ],
+        [
+          1,
+          1,
+          0.02
+        ]
+      ]
+    }
+  },
+  "pairs": [
+    [
+      "裙面",
+      "腿部"
+    ]
+  ],
+  "contacts": [
+    {
+      "region": "支撑点",
+      "start": 1,
+      "end": 3
+    }
+  ]
+}

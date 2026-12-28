@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!--
+  合并自用户提供的 mmd-production-skill.zip。
+  状态：示例起点，本机未在浏览器中实跑；babylon-mmd / Babylon.js 的 CDN 版本、初始化和录制 API
+  可能随版本变化。不要把本文件当作已验收的成片工具；先固定并核对所用版本、用本地静态服务器测试。
+  WebM 录制为实时 captureStream，帧率受浏览器/GPU 影响；最终交付仍需 ffprobe、抽帧与实看。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGPU / WebGL2 实时 MMD 舞台预览与录制模板 (babylon-mmd)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d1017; color: #e6edf3; font-family: system-ui, sans-serif; }
+    #renderCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    #hud {
+      position: fixed; top: 14px; left: 14px; z-index: 10;
+      background: rgba(15, 20, 30, 0.82); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px;
+      padding: 12px 16px; max-width: 360px; font-size: 13px; line-height: 1.5;
+    }
+    #hud h3 { margin: 0 0 8px; font-size: 15px; color: #79c0ff; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    button {
+      background: #238636; color: #fff; border: none; border-radius: 6px;
+      padding: 6px 12px; cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    button.secondary { background: #30363d; }
+    button.record { background: #da3633; }
+    #status { margin-top: 8px; color: #8b949e; font-size: 12px; word-break: break-all; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "@babylonjs/core": "https://esm.sh/@babylonjs/core@7.48.0",
+        "@babylonjs/havok": "https://esm.sh/@babylonjs/havok@1.3.10",
+        "babylon-mmd": "https://esm.sh/babylon-mmd@0.54.0?deps=@babylonjs/core@7.48.0"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h3>Babylon-MMD 实时舞台 (WebGPU / Bullet WASM)</h3>
+    <div>将 <code>.pmx</code> 模型文件夹（含贴图）、角色 <code>.vmd</code>、镜头 <code>.vmd</code> 与 <code>.wav</code> 放入本地静态服务器目录并修改下方 <code>ASSET_CONFIG</code> 即可运行与录制 WebM 视频。</div>
+    <div class="btn-row">
+      <button id="btnPlay">播放 / 暂停</button>
+      <button id="btnCam" class="secondary">切换 自由/VMD镜头</button>
+      <button id="btnRecord" class="record">开始录制视频</button>
+    </div>
+    <div id="status">初始化引擎中...</div>
+  </div>
+  <canvas id="renderCanvas"></canvas>
+
+  <script type="module">
+    import * as BABYLON from "@babylonjs/core";
+    import * as BABYLONMMD from "babylon-mmd";
+
+    // === 修改此处资产相对路径 (用 `python -m http.server 8080 --bind 127.0.0.1` 启动本地服务后访问) ===
+    const ASSET_CONFIG = {
+      modelUrl: "./assets/model/character.pmx",
+      motionUrl: "./assets/motion/dance.vmd",
+      cameraUrl: "./assets/motion/camera.vmd",   // 留空 "" 则仅使用鼠标轨道相机
+      audioUrl: "./assets/audio/music.wav"       // 留空 "" 则静音播放
+    };
+
+    const canvas = document.getElementById("renderCanvas");
+    const statusEl = document.getElementById("status");
+
+    async function createBestEngine(canvasEl) {
+      if (navigator.gpu) {
+        try {
+          const webgpu = new BABYLON.WebGPUEngine(canvasEl, { antialias: true, adaptToDeviceRatio: true });
+          await webgpu.initAsync();
+          statusEl.textContent = "已启用 WebGPU 硬件加速后端";
+          return webgpu;
+        } catch (_) {}
+      }
+      statusEl.textContent = "已启用 WebGL2 渲染后端";
+      return new BABYLON.Engine(canvasEl, true, { preserveDrawingBuffer: true, stencil: true });
+    }
+
+    async function bootstrap() {
+      BABYLONMMD.SdefInjector.OverrideEngineCreateEffect(BABYLON.Engine);
+      const engine = await createBestEngine(canvas);
+      const scene = new BABYLON.Scene(engine);
+      scene.clearColor = new BABYLON.Color4(0.06, 0.08, 0.12, 1.0);
+
+      // 自由观察相机与 VMD 舞台相机双机位
+      const arcCamera = new BABYLON.ArcRotateCamera("ArcCam", Math.PI / 2, 1.42, 28, new BABYLON.Vector3(0, 12, 0), scene);
+      arcCamera.attachControl(canvas, true);
+      arcCamera.fov = 0.52;
+
+      const mmdCamera = new BABYLONMMD.MmdCamera("MmdCam", new BABYLON.Vector3(0, 12, 0), scene);
+      scene.activeCamera = ASSET_CONFIG.cameraUrl ? mmdCamera : arcCamera;
+
+      // 三点舞台灯光 + 阴影 + 辉光后处理
+      const hemi = new BABYLON.HemisphericLight("Hemi", new BABYLON.Vector3(0, 1, 0), scene);
+      hemi.intensity = 0.55;
+      const dirLight = new BABYLON.DirectionalLight("KeyLight", new BABYLON.Vector3(-0.4, -0.8, 0.5), scene);
+      dirLight.position = new BABYLON.Vector3(15, 30, -20);
+      dirLight.intensity = 0.85;
+
+      const shadowGen = new BABYLON.ShadowGenerator(2048, dirLight);
+      shadowGen.usePercentageCloserFiltering = true;
+
+      const ground = BABYLON.MeshBuilder.CreateGround("StageFloor", { width: 120, height: 120 }, scene);
+      ground.receiveShadows = true;
+
+      const pipeline = new BABYLON.DefaultRenderingPipeline("DefaultPipeline", true, scene, [mmdCamera, arcCamera]);
+      pipeline.samples = 4;
+      pipeline.bloomEnabled = true;
+      pipeline.bloomThreshold = 0.82;
+      pipeline.bloomWeight = 0.25;
+
+      // 初始化 MMD WASM Bullet 物理运行时与音画同步器
+      const wasmInstance = await BABYLONMMD.GetMmdWasmInstance(new BABYLONMMD.MmdWasmInstanceTypeMPR());
+      const mmdRuntime = new BABYLONMMD.MmdRuntime(scene, new BABYLONMMD.MmdWasmPhysics(scene, wasmInstance));
+      mmdRuntime.register(scene);
+      mmdRuntime.setCamera(mmdCamera);
+
+      let audioPlayer = null;
+      if (ASSET_CONFIG.audioUrl) {
+        audioPlayer = new BABYLONMMD.StreamAudioPlayer(scene);
+        audioPlayer.source = ASSET_CONFIG.audioUrl;
+        mmdRuntime.setAudioPlayer(audioPlayer);
+      }
+
+      const vmdLoader = new BABYLONMMD.VmdLoader(scene);
+      try {
+        statusEl.textContent = "正在加载 PMX 模型与 VMD 动画...";
+        const mmdMesh = await BABYLON.SceneLoader.ImportMeshAsync("", "", ASSET_CONFIG.modelUrl, scene).then(r => r.meshes[0]);
+        shadowGen.addShadowCaster(mmdMesh);
+        const mmdModel = mmdRuntime.createMmdModel(mmdMesh);
+
+        if (ASSET_CONFIG.motionUrl) {
+          const charMotion = await vmdLoader.loadAsync("char_motion", ASSET_CONFIG.motionUrl);
+          mmdModel.addAnimation(charMotion);
+          mmdModel.setAnimation("char_motion");
+        }
+        if (ASSET_CONFIG.cameraUrl) {
+          const camMotion = await vmdLoader.loadAsync("cam_motion", ASSET_CONFIG.cameraUrl);
+          mmdCamera.addAnimation(camMotion);
+          mmdCamera.setAnimation("cam_motion");
+        }
+        statusEl.textContent = "就绪！点击「播放 / 暂停」启动物理与音画同步演出。";
+      } catch (err) {
+        statusEl.textContent = "提示：请配置 ASSET_CONFIG 中的本地 .pmx / .vmd 路径 (" + err.message + ")";
+      }
+
+      // 控件绑定
+      document.getElementById("btnPlay").onclick = () => {
+        if (mmdRuntime.isAnimationPlaying) mmdRuntime.pauseAnimation();
+        else mmdRuntime.playAnimation();
+      };
+      document.getElementById("btnCam").onclick = () => {
+        scene.activeCamera = (scene.activeCamera === mmdCamera) ? arcCamera : mmdCamera;
+      };
+
+      let recorder = null;
+      let chunks = [];
+      const btnRec = document.getElementById("btnRecord");
+      btnRec.onclick = () => {
+        if (!recorder || recorder.state === "inactive") {
+          chunks = [];
+          const stream = canvas.captureStream(60);
+          recorder = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9" });
+          recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = () => {
+            const url = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "mmd_webgpu_capture.webm";
+            a.click();
+          };
+          recorder.start();
+          btnRec.textContent = "停止并下载 WebM";
+        } else {
+          recorder.stop();
+          btnRec.textContent = "开始录制视频";
+        }
+      };
+
+      engine.runRenderLoop(() => scene.render());
+      window.addEventListener("resize", () => engine.resize());
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
