@@ -1,0 +1,23 @@
+{
+  "body": [
+    "Body"
+  ],
+  "cloth": [
+    "Skirt"
+  ],
+  "radius": 0.18,
+  "strength": 0.75,
+  "y_range": [
+    8,
+    10
+  ],
+  "y_fade": 0.4,
+  "min_dot": 0.15,
+  "keep_bones": [
+    "SkirtSwing"
+  ],
+  "source_bones": [
+    "下半身",
+    "上半身"
+  ]
+}

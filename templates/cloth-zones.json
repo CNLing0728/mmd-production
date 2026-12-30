@@ -1,0 +1,31 @@
+{
+  "body": ["Body"],
+  "radius": 0.15,
+  "strength": 0.8,
+  "min_dot": 0.1,
+  "shape_guard": {
+    "max_angle_deg": 50,
+    "max_edge_ratio": 1.6
+  },
+  "zones": [
+    {
+      "name": "上衣",
+      "cloth": ["Shirt"],
+      "source_bones": ["上半身", "上半身2"]
+    },
+    {
+      "name": "左袖",
+      "cloth": ["Sleeves"],
+      "dominant_bones": ["左腕", "左ひじ"],
+      "source_bones": ["左腕", "左ひじ"],
+      "strength": 0.65
+    },
+    {
+      "name": "右袖",
+      "cloth": ["Sleeves"],
+      "dominant_bones": ["右腕", "右ひじ"],
+      "source_bones": ["右腕", "右ひじ"],
+      "strength": 0.65
+    }
+  ]
+}

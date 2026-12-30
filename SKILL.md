@@ -1,6 +1,6 @@
 ---
 name: mmd-production
-description: "制作、检查和修复 MikuMikuDance（MMD）动画、舞蹈与 PV，处理 PMX/PMD、VMD、PMM、模之屋配布、Blender mmd_tools、原生 MMD、MME 与 Ray-MMD。适合回答动画理论、研究文献、角色动作诊断和画面验收问题，解释重心、腿脚支撑、躯干、肩臂、腕指、眼神、表情、衣物手 K、裙摆袖带相交、刚体覆盖关键帧与渲染时序。用于发骨手 K、发梢回摆和物理烘焙、去抖减键、动作改速、口型合并、运镜布光与音画验收。也用于三维游戏角色绑骨排查，检查 Blender/FBX 抬臂、弹膝、脚滑、重定向、权重与 LBS/DQS 蒙皮。Use for MMD production, VMD editing and humanoid rig diagnostics. 不用于统计学 MMD。"
+description: "制作、检查和修复 MikuMikuDance（MMD）动画、舞蹈与 PV，处理 PMX/PMD、VMD、PMM、模之屋配布、Blender mmd_tools、原生 MMD、MME 与 Ray-MMD。适合回答动画理论、研究文献、角色动作诊断和画面验收问题，解释重心、腿脚支撑、躯干、肩臂、腕指、眼神、表情、衣物跟随、PMX 服装权重转移、衣物手 K、裙摆袖带穿模、刚体覆盖关键帧与渲染时序。用于发骨手 K、发梢回摆和物理烘焙、去抖减键、动作改速、口型合并、运镜布光与音画验收。也用于三维游戏角色绑骨排查，检查 Blender/FBX 抬臂、弹膝、脚滑、重定向、权重与 LBS/DQS 蒙皮。Use for MMD production, VMD editing and humanoid rig diagnostics. 不用于统计学 MMD。"
 ---
 
 # MMD 动画制作与游戏角色绑骨检查
@@ -20,6 +20,7 @@ description: "制作、检查和修复 MikuMikuDance（MMD）动画、舞蹈与 
 | 想看一个动作如何连起腿脚、重心、肩腕、表情与衣物 | [提裙下台阶](references/theory-step.md) · [交互算例](examples/step-and-lift.html)。先找支点、抓点和注视目标，再解释动作与几何限制 |
 | 动捕去抖、减键后漂移、骨链误差 | [减键与支撑实测](references/theory-filter.md) · [骨轨选择与预检](references/vmd.md) |
 | 看向哪里、闭眼、笑容、口型 | [头颈与面部](references/theory-face.md) |
+| 衣服不跟人、换动作穿模、袖子穿手或裙腰滑动 | [PMX 衣物跟随与防穿模](references/cloth-follow.md) · [逐帧对比](references/surface-audit.md)。先区分贴身权重、自由边和物理驱动 |
 | 手 K 裙子、袖子、披风、提裙或衣物穿插 | [衣物控制](references/theory-cloth.md) · [45 组时机与间距](examples/cloth-timing.html) · [四组对照、三种改法与时机测试](references/theory-evidence.md) · [网格实测](references/surface-audit.md) |
 | 衣服打键不动、刚体与网格错开、模拟后导出变形 | [控制顺序与 52 次对照](references/rigid-cloth.md) · [逐帧比较](examples/rigid-cloth.html)。分别查旋转、平移、约束后姿态和衣片实际落点 |
 | 角色材质、镜头与时序闪烁 | [渲染判断](references/theory-render.md) · [第七组高光与采样实测](references/reading-guide.md) · [交付检查](references/output.md) |
@@ -62,6 +63,7 @@ description: "制作、检查和修复 MikuMikuDance（MMD）动画、舞蹈与 
 | 指定键、按节拍出镜头、口型初稿、动捕平滑 | [vmd_keys.py](scripts/vmd_keys.py) · [vmd_toolkit.py](scripts/vmd_toolkit.py) · [PowerShell 备选](scripts/mmd_tools.ps1) |
 | 平滑或减少指定骨轨的键 | [vmd_toolkit.py](scripts/vmd_toolkit.py) 的 `smooth` 支持 `--only-bone` 与 `--dry-run`。先分别测平滑与减键，局部误差不能代替鞋底与手指回读 |
 | 合并口型、同步调整六类轨道 | [vmd_edit.py](scripts/vmd_edit.py) 的 `merge-face / retime`。先用 `--dry-run` 核对替换范围和时间，见 [VMD 编辑](references/vmd.md) |
+| 让贴身衣物跟随身体、保留裙摆运动 | 按[衣物跟随](references/cloth-follow.md)用 [cloth_follow.py](scripts/cloth_follow.py) 列材质。上衣与左右袖可用[分区模板](templates/cloth-zones.json)一次预览，核对保护骨与翻面后另存 PMX。用 [cloth_compare.py](scripts/cloth_compare.py) 核对身体轨迹、相交总数和局部变差的帧段 |
 | 把裙摆、长袖或后摆关键帧写入 VMD | 按[衣物写键指南](references/cloth-keys.md)用 [vmd_cloth.py](scripts/vmd_cloth.py) 新建、显式替换旋转轨或对原有逐帧键做[局部修正](templates/cloth-offset.json)。先 `--dry-run`，再另存并测相邻部位 |
 | 复现物理覆盖与漏轨 | 在独立进程运行[铰接布条](examples/ribbon_probe.py)和[平面写回](examples/ribbon_replay.py)。只适用于此合成夹具。通用模型先确认控制权及宿主的骨轴转换 |
 | 手调、试播与烘焙发骨 | [hair_editor.py](scripts/hair_editor.py) 打开调节台，或 [vmd_hair.py](scripts/vmd_hair.py) 的 `inspect / follow / bake` |

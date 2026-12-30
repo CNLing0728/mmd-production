@@ -1,0 +1,13 @@
+{
+  "body": [
+    "Body"
+  ],
+  "cloth": [
+    "Shirt"
+  ],
+  "radius": 0.12,
+  "strength": 0.85,
+  "min_dot": 0.1,
+  "gap": 0,
+  "max_push": 0
+}

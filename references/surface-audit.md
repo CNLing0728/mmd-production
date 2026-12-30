@@ -2,9 +2,11 @@
 
 [骨架采样](rig-audit.md)检查关节位置和控制关系。[网格采样脚本](../scripts/blender_surface_audit.py)检查形变后顶点。两种结果可以不同。例如踮脚时踝骨向前走，前掌仍贴在地面。碰到问题先按[全身运动](theory-motion.md)标事件，再对照[真实样本](theory-evidence.md)解读。
 
+修复前后可用 [cloth_compare.py](../scripts/cloth_compare.py) 对比同一动作两份 `--series` 报告。`--series` 保存选区拓扑摘要 `selection_sha256` 和每个选区逐次采样的世界坐标摘要 `motion_sha256`。用 `--reference` 加身体选区名可要求身体采样坐标严格一致，具体流程见[衣服跟随与穿模复查](cloth-follow.md)。
+
 ## 支持范围
 
-- 在可信项目的独立 Blender 后台进程中检查一个或多个网格对象。已用 Blender 4.5.12 LTS 自带 Python 与 NumPy 验证。原始 PMX、VMD 先在副本[导入并核对时序](blender.md)。脚本不保存场景，不会修改输入文件。
+- 在可信项目的独立 Blender 后台进程中检查一个或多个网格对象。基础采样曾在 Blender 4.5.12 LTS 验证，热点和参考区轨迹已在 Blender 5.3.1 的合成场景验证。原始 PMX、VMD 先在副本[导入并核对时序](blender.md)。脚本不保存场景，不会修改输入文件。
 - 需要绑定网格与求值后的网格保持同样的顶点顺序、连接关系和三角化。脚本检查每个对象的顶点数、多边形数和逐三角面的顶点编号。几何节点或替换网格即使保留了相同编号，也可能改变顶点含义。遇到细分、重拓扑或动态三角化时，先建立拓扑稳定的副本并重新核对选区。
 - 输入已有缓存或可确定性求值的动画。依赖物理历史时，从相同初始状态预滚并烘焙，在副本中重开验证。关闭自动执行会影响依赖脚本的驱动器，应先核对实际姿势。
 - 默认净空与接触以世界 Z 向上、地面水平固定为前提。转台、斜坡、移动平台或手持物改用下方的相对运动检查。默认测整数帧。可用 `--substeps 2`、`4`、`8` 加密采样。每个时刻用 Blender 的 subframe 重新求值，仍属于离散检测。
@@ -18,7 +20,7 @@ $B = "C:/Tools/Blender/blender.exe"
 $P = "D:/project"
 $S = (Resolve-Path "scripts/blender_surface_audit.py").Path
 & $B --background --factory-startup --disable-autoexec "$P/actor.blend" --python-exit-code 1 --python $S -- --list -o "$P/objects.json"
-& $B --background --factory-startup --disable-autoexec "$P/actor.blend" --python-exit-code 1 --python $S -- --map "$P/surface-map.json" --start 1 --end 3 --series -o "$P/surface-pass-01.json"
+& $B --background --factory-startup --disable-autoexec "$P/actor.blend" --python-exit-code 1 --python $S -- --map "$P/surface-map.json" --start 1 --end 3 --series --hotspots 10 -o "$P/surface-pass-01.json"
 ~~~
 
 `--start` 和 `--end` 是场景帧号，含首尾，省略时使用场景区间。限 1 至 100000 帧。输出目录须存在，`-o` 只接受新 JSON，省略时打印到控制台。脚本成功返回表示完成了指定测量，存在命中也会输出结果。不要把退出码当作无相交证明。
@@ -51,6 +53,7 @@ $S = (Resolve-Path "scripts/blender_surface_audit.py").Path
 - `regions.*.lowest_cm` 是每帧最低点相对地面的有符号高度，再取最小、最大值与所在帧。负值代表在参考平面下。最低点身份可能随帧变化。
 - `contacts[].worst_point_drift_cm` 对同一批顶点分别测相对该段首帧的 XY 位移，取每帧最大值，再取区间极值。最低净空与水平漂移分开读。整个鞋底绕前掌转时，全掌漂移可能很大，此时应重新选支撑点。
 - `pairs[].hit_frames` 记录至少一对三角面命中的采样时刻。`peak` 为首次取得最大面索引对数的 [帧号, 对数]，无命中时为 null。面数受网格密度影响，**不能当作穿透深度、面积或画面严重度**。方法依据见 [Blender BVHTree 文档](https://docs.blender.org/api/current/mathutils.bvhtree.html)。
+- 有 `pairs` 时可加 `--hotspots 10`。取值 0–100，默认 0 关闭。每个配对的两侧分别按命中采样次数取前 N 个三角面。一个面在同一时刻相交多次仍只记一次。`hit_samples`、`first_frame`、`last_frame` 表示频次和首次、末次命中，不代表中间连续命中。`vertex_indices` 是所在 Blender 网格的顶点编号。
 - 加上 `--series` 时，`series` 每项给 frame、各区 lowest_cm 和按 pairs 顺序排列的 pair_counts。用它定位第一帧、峰值、收尾和刚好没有命中的邻帧。
 
 ## 转台、手持道具与提裙

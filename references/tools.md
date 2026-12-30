@@ -11,6 +11,7 @@
 | 查 PMX 关节、权重与推荐骨 | `python -B scripts/pmx_inspector.py "$P/00_source/actor/actor.pmx" --json` | 区分空引用、真实结构风险与可选建议，读取 hazards |
 | 校对特定角色与动作 | [mmd_probe 组合命令](assets.md) | 能比较 PMD、PMX、VMD、WAV，报告缺失有效轨道与末帧 |
 | 查看或生成 VMD | [VMD 脚本](vmd.md) | 区分角色和相机。键值先回读，再在目标宿主连播 |
+| 让衣服随身体弯曲、修复贴身穿模 | [绑定、预览与检查](cloth-follow.md) · [多区模板](../templates/cloth-zones.json) | 用 `cloth_follow.py` 在副本按区域调整权重和间隙。核对受保护的顶点与外推限幅，采样时用 `--hotspots 10` 定位常相交的面，再用 `cloth_compare.py --reference` 核对身体选区 |
 | 给指定衣骨打键或局部让位 | [vmd_cloth.py 用法](cloth-keys.md) | 先区分整轨写入与局部增量，核对旋转方向、驱动和控制区间，再复测邻层 |
 | 调发骨关键帧与回摆 | `python -B scripts/hair_editor.py` 或 [批处理命令](hair.md) | 确认发束、原有键和刚体，再用骨架或网格对照 |
 | 查鞋底、衣物或分离网格 | [变形网格采样](surface-audit.md) | 先用 `--list` 核对对象。要测实际间距加 `--clearance-mm` 和搜索半径，超出范围时保留空值 |

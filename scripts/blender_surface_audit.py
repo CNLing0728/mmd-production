@@ -1,10 +1,21 @@
 """只读检查 Blender 变形网格。按材质、权重和绑定坐标选区，量鞋底高度、接触漂移及三角面相交。"""
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
 import sys
 import numpy as np
+
+
+def selection_id(ids, triangles):
+    """Detect changed masks or topology even when both region sizes stay constant."""
+    digest = hashlib.sha256()
+    for values in (ids, triangles):
+        data = np.asarray(values, dtype="<i8")
+        digest.update(data.size.to_bytes(8, "little"))
+        digest.update(data.tobytes())
+    return digest.hexdigest()
 
 
 def topology(data):
@@ -177,7 +188,26 @@ def relative_result(item, series):
             **({"series":item["rows"]} if series else {})}
 
 
-def inspect(scene, obj, plan, first, last, *, samples=None, substeps=1, clearance_mm=None):
+def record_hits(table, hits, frame):
+    """Count a triangle once per sample even when it intersects multiple opposing faces."""
+    for side, counts in enumerate(table):
+        for k in {hit[side] for hit in hits}:
+            row = counts.setdefault(k, [0, frame, frame])
+            row[0] += 1
+            row[2] = frame
+
+
+def top_hits(table, regions, pair, limit):
+    out = {}
+    for name, counts in zip(pair, table):
+        ids, tri = regions[name]
+        order = sorted(counts, key=lambda k: (-counts[k][0], counts[k][1], k))
+        out[name] = [dict(vertex_indices=[int(ids[i]) for i in tri[k]], hit_samples=counts[k][0],
+                          first_frame=counts[k][1], last_frame=counts[k][2]) for k in order[:limit]]
+    return out
+
+
+def inspect(scene, obj, plan, first, last, *, samples=None, substeps=1, clearance_mm=None, hotspots=0):
     """Optional rows contain frame, min heights in cm, pair counts, and requested gaps in mm."""
     import bpy
     from mathutils.bvhtree import BVHTree
@@ -185,6 +215,8 @@ def inspect(scene, obj, plan, first, last, *, samples=None, substeps=1, clearanc
         raise ValueError("检查配置需要正确的 mesh 名称与 regions 字典")
     if type(substeps) is not int or substeps not in (1,2,4,8):
         raise ValueError("substeps 仅接受 1、2、4 或 8")
+    if type(hotspots) is not int or not 0 <= hotspots <= 100:
+        raise ValueError("hotspots 需要 0 到 100 之间的整数")
     if type(first) is not int or type(last) is not int:
         raise ValueError("帧号必须为整数")
     if any(type(plan.get(k,1)) not in (float,int) for k in ("metres_per_unit","ground_z")):
@@ -245,6 +277,12 @@ def inspect(scene, obj, plan, first, last, *, samples=None, substeps=1, clearanc
         face_ids = {n:regions[n][0][np.asarray(regions[n][1])] for n in required}
         lowest = [math.inf for _ in pairs]
     heights = {n:[] for n in regions}
+    if hotspots and not pairs:
+        raise ValueError("定位相交频繁的三角面需要 pairs")
+    hit_tables = [({}, {}) for _ in pairs] if hotspots else None
+    # Hash consecutive world-space samples in topology order. This lets the caller
+    # deliberately verify an unchanged body while the garment is being edited.
+    motion = {n:hashlib.sha256() for n in regions} if samples is not None else None
     overlaps = [[] for _ in pairs]
     drifts = [[] for _ in contacts]
     origins = {}
@@ -272,15 +310,19 @@ def inspect(scene, obj, plan, first, last, *, samples=None, substeps=1, clearanc
             trees, parts = {}, {}
             for n,(ids,tri) in regions.items():
                 pts = parts[n] = world[owners[n]][ids]
+                if motion is not None:
+                    motion[n].update(np.ascontiguousarray(pts, dtype="<f8"))
                 heights[n].append((f,float((pts[:,2].min()-ground)*cm)))
                 if n in required:
                     trees[n] = BVHTree.FromPolygons(pts.tolist(),tri,all_triangles=True)
             counts = []
-            for result,(a,b) in zip(overlaps,pairs):
+            for index, (result,(a,b)) in enumerate(zip(overlaps,pairs)):
                 hits = trees[a].overlap(trees[b])
                 counts.append(len(hits))
                 if hits:
                     result.append((f,len(hits)))
+                    if hit_tables is not None:
+                        record_hits(hit_tables[index], hits, f)
             distances = []
             if clearance_mm is not None:
                 for i, (a,b) in enumerate(pairs):
@@ -316,10 +358,13 @@ def inspect(scene, obj, plan, first, last, *, samples=None, substeps=1, clearanc
     return dict(**({"substeps":substeps} if substeps>1 else {}),
                 mesh=obj.name, start=first, end=last, metres_per_unit=cm/100, ground_z=ground,
                 regions={n:dict(**({"mesh":owners[n]} if explicit else {}),
+                                **({"selection_sha256":selection_id(ids, tri), "motion_sha256":motion[n].hexdigest()}
+                                   if motion is not None else {}),
                                 vertices=len(ids),triangles=len(tri),lowest_cm=stats(heights[n]))
                          for n,(ids,tri) in regions.items()},
                 pairs=[dict(regions=pair,hit_frames=[k for k,_ in rows],
                         peak=max(rows,key=lambda x:x[1]) if rows else None,
+                        **({"hotspots":top_hits(hit_tables[i],regions,pair,hotspots)} if hotspots else {}),
                         **({"clearance":warnings[i]} if clearance_mm is not None else {}))
                    for i,(pair,rows) in enumerate(zip(pairs,overlaps))],
                 **({"relative_contacts":[relative_result(it,samples is not None) for it in moving]}
@@ -344,12 +389,13 @@ def main():
     ap.add_argument("--substeps",type=int,choices=(1,2,4,8),default=1,help="相邻整数帧间等分数，包括首尾，默认 1")
     ap.add_argument("--clearance-mm",type=float,help="可选三角面距离搜索半径，单位毫米。超出范围记为 null")
     ap.add_argument("--series",action="store_true",help="报告附带每帧各区最低高度、每对命中数和已配置的相对位移")
+    ap.add_argument("--hotspots",type=int,default=0,help="按相交采样次数列出每对选区各侧最多 N 个三角面，0 到 100")
     a=ap.parse_args(cli())
     sc=bpy.context.scene
     if a.output and (a.output.suffix.lower()!=".json" or a.output.exists()):
         ap.error("请指定新的 JSON 路径")
     if a.list:
-        if a.start is not None or a.end is not None or a.clearance_mm is not None or a.series or a.substeps!=1:
+        if a.start is not None or a.end is not None or a.clearance_mm is not None or a.series or a.hotspots or a.substeps!=1:
             ap.error("--list 只列出对象，不接受采样选项")
         result=inventory(sc)
     else:
@@ -361,7 +407,7 @@ def main():
             ap.error("请指定场景内的默认网格对象名")
         rows=[] if a.series else None
         result=inspect(sc,obj,plan,sc.frame_start if a.start is None else a.start,
-                       sc.frame_end if a.end is None else a.end,samples=rows,substeps=a.substeps,clearance_mm=a.clearance_mm)
+                       sc.frame_end if a.end is None else a.end,samples=rows,substeps=a.substeps,clearance_mm=a.clearance_mm,hotspots=a.hotspots)
         if a.series:
             result['series']=[dict(frame=f,lowest_cm=h,pair_counts=q,
                                    **({"clearance_mm":extra[0]} if extra else {})) for f,h,q,*extra in rows]

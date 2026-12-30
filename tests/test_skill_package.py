@@ -21,6 +21,9 @@ class SkillPackageTests(unittest.TestCase):
         self.assertIsNotNone(description)
         self.assertLess(len(description.group(1)), 1024)
         for rel in (
+            "references/cloth-follow.md", "scripts/cloth_follow.py", "scripts/cloth_compare.py",
+            "templates/cloth-zones.json", "scripts/cloth_shape.py",
+            "templates/cloth-follow.json", "templates/cloth-anchor.json", "tests/test_cloth_follow.py",
             "references/native-mmd.md", "references/modeling.md",
             "references/rendering.md", "references/blender-pipeline.md",
             "references/troubleshooting.md", "references/sources.md",

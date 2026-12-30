@@ -59,7 +59,7 @@ def sjis(raw):
 
 
 def pmx(r, *, rig=False, geometry=None):
-    """Optional geometry collects compact buffers for the offline hair silhouette preview."""
+    """Collect optional mesh buffers. Supply spans=[] to record editable PMX vertex offsets."""
     if geometry is not None and not rig:
         raise ValueError("PMX geometry needs skin bindings")
     if r.read(4) != b"PMX ":
@@ -83,6 +83,9 @@ def pmx(r, *, rig=False, geometry=None):
         if nv > 800_000:
             raise ValueError("网格预览最多读取 80 万顶点，请改用骨架视图")
         geometry.update(pn=bytearray(), skin=bytearray(), index_bytes=vi, parts=[])
+    spans = geometry.get("spans") if geometry is not None else None
+    if spans is not None:
+        geometry.update(bone_bytes=bi, extra_uv=uv)
     for _ in range(nv):
         if geometry is None:
             r.skip(32 + uv * 16)
@@ -90,6 +93,8 @@ def pmx(r, *, rig=False, geometry=None):
             geometry["pn"].extend(r.read(24))
             r.skip(8 + uv * 16)
         kind = r.num("B")
+        if spans is not None:
+            spans.append((r.f.tell() - 1, kind))
         sizes = [bi, 2*bi+4, 4*bi+16, 2*bi+40, 4*bi+16]
         if kind >= len(sizes):
             raise ValueError("Unknown PMX weight type")
