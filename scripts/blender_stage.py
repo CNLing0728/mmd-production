@@ -62,11 +62,18 @@ def tracks(path, actor=None):
     if info.get("invalid_samples") or info["unread_bytes"]:
         raise ValueError("Invalid VMD values or trailing data. Inspect with mmd_probe first.")
     if actor:
+        if not ({"bones","morphs"} & present.keys()) and not present["display_ik"].get("names"):
+            raise ValueError("Display-only VMD is unsupported by this staging script. Combine display_ik "
+                             "and matching body or face keys in one actor plan with vmd_keys.py, "
+                             "then verify visibility in the target host.")
         report = match_names(info,actor)
+        ambiguous = {s:v["ambiguous"] for s,v in report.items() if v["ambiguous"]}
+        if ambiguous:
+            raise ValueError(f"Ambiguous actor targets: {ambiguous}. Resolve duplicate model names first.")
         problems = {s:v["missing_active"] for s,v in report.items() if v["missing_active"]}
         if problems:
             print("MMD_UNMATCHED", json.dumps(problems, ensure_ascii=False))
-        if not any(v["exact"] for v in report.values()):
+        if not any(v["unique"] for v in report.values()):
             raise ValueError("No matching actor tracks")
     return present, max(v["last"] for k,v in present.items() if k in allowed)
 

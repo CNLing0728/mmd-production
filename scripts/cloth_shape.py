@@ -18,13 +18,13 @@ def triangle(a, b, c):
     lengths = (math.hypot(*u), math.hypot(*v), math.dist(b, c))
     area = math.hypot(*n)
     normal = tuple(x/area for x in n) if area else None
-    return lengths, normal
+    return lengths, normal, area  # twice the area, for relative measurements
 
 
 def quality(before, after):
     """Symmetric edge factor, dot of original and edited face normals, collapsed flag."""
-    old, n = before
-    new, m = after
+    old, n = before[:2]
+    new, m = after[:2]
     factor = 1.
     for a, b in zip(old, new):
         if a != b:
@@ -38,10 +38,14 @@ def quality(before, after):
     return factor, max(-1., min(1., sum(x*y for x, y in zip(n, m)))), False
 
 
-def limit_push(model, edits, options):
+def limit_push(model, edits, options, *, zone_by_vertex=None):
     """Shrink offending displacements together, including coincident UV-split siblings."""
-    if not isinstance(options, dict) or set(options) - {"max_angle_deg", "max_edge_ratio"}:
-        raise ValueError("shape_guard expects max_angle_deg and/or max_edge_ratio")
+    if not isinstance(options, dict) or set(options) - {"max_angle_deg", "max_edge_ratio", "min_area_ratio"}:
+        raise ValueError("shape_guard expects max_angle_deg, max_edge_ratio or min_area_ratio")
+    floor = options.get("min_area_ratio", .25)
+    if type(floor) not in (float, int) or not 0 < floor <= 1:
+        raise ValueError("min_area_ratio must be in (0, 1]")
+    zones = zone_by_vertex or {}
     angle = options.get("max_angle_deg", 50.)
     ratio = options.get("max_edge_ratio", 1.6)
     for x, low, high in ((angle, 1., 85.), (ratio, 1., 4.)):
@@ -53,25 +57,38 @@ def limit_push(model, edits, options):
     groups = defaultdict(list)
     for i in requested:
         groups[pos[i]].append(i)
-    faces = [(f, triangle(*(pos[i] for i in f))) for part in model.parts for f in part
+    faces = [(f, triangle(*(pos[i] for i in f)), mat, index)
+             for mat, part in enumerate(model.parts) for index, f in enumerate(part)
              if any(i in requested for i in f)] if requested else []
     points = {i: XYZ.unpack(XYZ.pack(*p)) for i, p in requested.items()}
     factors = {}
-    report = dict(max_angle_deg=angle, max_edge_ratio=ratio, checked_faces=len(faces))
+    report = dict(max_angle_deg=angle, max_edge_ratio=ratio, min_area_ratio=floor,
+                  checked_faces=len(faces),
+                  original_degenerate_faces=sum(old[2] == 0 for _,old,_,_ in faces))
     # Recheck neighbours after each reduction. A final zero step guarantees a bounded fallback.
     for iteration in range(34):
         rejected = set()
         worst, cosine, invalid, reversed_count, collapsed = 1., 1., 0, 0, 0
-        for face, old in faces:
+        minimum, witness, area_violations = None, None, 0
+        for face, old, mat, index in faces:
             new = triangle(*(points.get(i, pos[i]) for i in face))
             scale, alignment, flat = quality(old, new)
             worst, cosine = max(worst, scale), min(cosine, alignment)
             collapsed += int(flat)
             reversed_count += int(not flat and alignment <= 0)
-            if flat or alignment < threshold or scale > ratio:
+            # Compare float32 coordinates against the original, never the previous retry.
+            fraction = new[2] / old[2] if old[2] else None
+            if fraction is not None and (minimum is None or fraction < minimum):
+                minimum = fraction
+                witness = dict(material_id=mat, face_in_material=index, vertex_indices=list(face),
+                               zones=sorted({zones[i] for i in face if zones.get(i)}))
+            too_small = fraction is not None and fraction < floor
+            area_violations += int(too_small)
+            if flat or too_small or alignment < threshold or scale > ratio:
                 invalid += 1
                 rejected.update(pos[i] for i in face if i in points and points[i] != pos[i])
         stats = dict(outside_limits=invalid, reversed_faces=reversed_count,
+                     area_violations=area_violations, min_area_ratio=minimum, min_area_face=witness,
                      collapsed_faces=collapsed, max_angle_deg=math.degrees(math.acos(cosine)),
                      max_edge_ratio=worst if math.isfinite(worst) else None)
         if not iteration:
@@ -85,7 +102,7 @@ def limit_push(model, edits, options):
             # Keep other islands intact if one thin or highly constrained patch
             # never converges. Faces sharing a displaced point form a component.
             neighbors = defaultdict(set)
-            for face, _ in faces:
+            for face, _, _, _ in faces:
                 linked = {pos[i] for i in face if i in points and points[i] != pos[i]}
                 for p in linked:
                     neighbors[p].update(linked)

@@ -1,4 +1,4 @@
 interface:
   display_name: "MMD 制作与游戏角色绑骨"
-  short_description: "讲解全身动作、衣物跟随与防穿模，查文献和实测，诊断绑定、表情、渲染与交付"
+  short_description: "讲解 MMD 与三维人形动作、衣物跟随与防穿模，查文献和实测，诊断绑定、表情、渲染与交付"
   default_prompt: "用 $mmd-production 解释我遇到的动作或画面问题。分开列出研究依据、你的判断和最小验证办法，有实测时说明模型、指标和适用范围。"

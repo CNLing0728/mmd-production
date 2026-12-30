@@ -12,6 +12,14 @@
     "mmd_tools": null,
     "ffmpeg": null
   },
-  "next_actions": []
+  "next_actions": [],
+  "validation": {
+    "pmx_readback": null,
+    "plugin_import": null,
+    "project_reopen": null,
+    "visual_review": null,
+    "overlap": null,
+    "clearance": null,
+    "tests": null
+  }
 }
-

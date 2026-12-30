@@ -8,7 +8,7 @@ import sys
 
 from hair_motion import Strand, actor, collider_groups, drivers, fk, log_rotation, manual, quat, reduce_keys
 from hair_rig import apply_natural_preset, auto_plan, dynamic, follow_copy, head_for, inspect, read_pmx, resolve
-from mmd_probe import editable_motion, sjis
+from mmd_probe import editable_motion, sjis, unique_fields
 from vmd_keys import finite, fixed, integer
 from vmd_toolkit import pack_bone_interp
 
@@ -103,6 +103,15 @@ def bake(info, plan, body=None, *, merge=False, replace=False, physics_off=False
                   struct.pack("<I", count) + rows + bytes(20))
     checked = editable_motion(output)
     warnings = []
+    loss = []
+    if merge:
+        for name in sorted(overlap):
+            frames = [f for f,pos,_,_ in tracks[name] if any(pos)]
+            if frames:
+                loss.append(dict(bone=name, count=len(frames), frames=frames))
+    if loss:
+        warnings.append(f"整轨替换将清除 {len(loss)} 根发骨的 {sum(t['count'] for t in loss)} 个非零位移键。"
+                        "请核对 translation_loss 中的骨名与帧号。")
     incomplete = [p["root"] for p, st in zip(peaks, strands)
                   if st.collide and len(p["collision_bones"]) < 3]
     if incomplete:
@@ -119,7 +128,7 @@ def bake(info, plan, body=None, *, merge=False, replace=False, physics_off=False
         warnings.append("结束时仍有明显局部角度，请检查末帧，按需加回零键或 --settle 30")
     natural_chains = sum(1 for st in strands if st.natural)
     total_pushes = sum(st.collision_pushes for st in strands)
-    report = dict(mode="merged" if merge else "hair-only",
+    report = dict(translation_loss=loss, mode="merged" if merge else "hair-only",
                   solver="coupled-chain" if natural_chains == len(strands) else ("hybrid" if natural_chains else "classic"),
                   chains=len(chains), bones=len(ids),
                   drivers=sorted(inputs), manual_tracks=sorted(exact), dynamic_bones=len(physics),
@@ -175,7 +184,7 @@ def main(argv=None):
             if not args.dry_run and (not args.output or args.output.suffix.lower() != suffix):
                 raise ValueError(f"请提供新的 {suffix} 输出路径，或使用 --dry-run")
             if args.plan:
-                plan = json.loads(args.plan.read_text(encoding="utf-8-sig"))
+                plan = json.loads(args.plan.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
                 skipped = []
             else:
                 plan, skipped = auto_plan(info["rig"])

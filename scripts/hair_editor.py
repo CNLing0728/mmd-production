@@ -14,6 +14,7 @@ from hair_motion import (ZERO, actor, add, drivers, editable_rotations, fk, log_
                          manual, quat, rotate, sample, scale, sub)
 from hair_rig import (CONTROLS, NATURAL_CONTROLS, NATURAL_PROFILES, NATURAL_RANGES, PROFILES, RANGES,
                       auto_plan, dynamic, follow_copy, head_for, keys, natural_on, read_pmx, resolve, switch_natural)
+from mmd_probe import unique_fields
 from vmd_hair import bake, new_file
 
 PROFILES_CN = {"long": "后发", "side": "侧发", "bang": "刘海", "tuft": "呆毛"}
@@ -23,6 +24,29 @@ BG, CARD, INK, MUTED, VIOLET = "#f3f3fa", "#ffffff", "#26233d", "#696781", "#634
 TINT, LILAC = "#f0ecff", "#dcd5f6"
 CHANNELS = ("#dd5271", "#208b7a", "#5c60da")
 FONT = "Microsoft YaHei UI"
+
+
+def confirm_loss(parent, loss):
+    from tkinter.scrolledtext import ScrolledText
+    win = tk.Toplevel(parent)
+    win.title("整轨替换确认")
+    tk.Label(win,text="以下非零位移键会在合并副本中被清除。只想修改旋转时请取消。").pack(pady=8)
+    box = ScrolledText(win,width=68,height=14,wrap="word")
+    box.pack(fill="both",expand=True)
+    for row in loss:
+        box.insert("end",f"{row['bone']}  共 {row['count']} 个键  帧号 {row['frames']}\n")
+    box.configure(state="disabled")
+    accepted = False
+    def accept():
+        nonlocal accepted
+        accepted = True
+        win.destroy()
+    tk.Button(win,text="取消",command=win.destroy).pack(side="left",padx=8,pady=8)
+    tk.Button(win,text="确认清除并另存",command=accept).pack(side="right",padx=8,pady=8)
+    win.transient(parent)
+    win.grab_set()
+    parent.wait_window(win)
+    return accepted
 
 
 def label(parent, text, size=10, color=INK, bold=False, **kw):
@@ -574,7 +598,7 @@ class Editor:
         value = filedialog.askopenfilename(parent=self.win, filetypes=[("发束方案", "*.json")])
         if value:
             try:
-                plan = json.loads(Path(value).read_text("utf-8-sig"))
+                plan = json.loads(Path(value).read_text("utf-8-sig"), object_pairs_hook=unique_fields)
                 resolve(self.info["rig"], plan)
                 self.set_plan(plan)
             except Exception as e:
@@ -1032,6 +1056,9 @@ class Editor:
                     Preview(self, plan, data, focus)
                     self.note("试播可切换骨架和简化网格，无碰撞检测。导出后请在三维宿主复看。")
                 else:
+                    if report["translation_loss"] and not confirm_loss(self.win, report["translation_loss"]):
+                        self.note("已取消保存，原动作未改动。")
+                        return
                     path = save_path(self.win, ".vmd", "含发丝动作.vmd" if options["merge"] else "仅发丝.vmd")
                     if path:
                         new_file(path, data)
@@ -1073,7 +1100,7 @@ def main():
         if args.motion:
             app.set_motion(args.motion.resolve())
         if args.plan:
-            plan = json.loads(args.plan.read_text("utf-8-sig"))
+            plan = json.loads(args.plan.read_text("utf-8-sig"), object_pairs_hook=unique_fields)
             resolve(app.info["rig"], plan)
             app.set_plan(plan)
         if args.check:

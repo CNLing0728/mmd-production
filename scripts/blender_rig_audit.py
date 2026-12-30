@@ -253,6 +253,7 @@ def main():
     import bpy
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from mmd_probe import unique_fields
     from blender_common import cli, operator
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true", help="列出场景骨架和骨名")
@@ -280,7 +281,7 @@ def main():
         rig = rigs.get(args.armature) if args.armature else next(iter(rigs.values())) if len(rigs) == 1 else None
         if rig is None:
             raise ValueError(f"请用 --armature 指定唯一可用骨架，当前 {list(rigs)}")
-        config = json.loads(args.map.read_text("utf-8-sig")) if args.map else {}
+        config = json.loads(args.map.read_text("utf-8-sig"), object_pairs_hook=unique_fields) if args.map else {}
         result = sample_scene(bpy, rig, args, config)
     payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
     if args.output:

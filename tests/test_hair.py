@@ -141,6 +141,13 @@ class RigTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_pmx(raw)
 
+    def test_invalid_hierarchy_and_missing_tail_block_follow(self):
+        for data in (pmx_bytes(parent=2),pmx_bytes(parent=99),pmx_bytes()[:-4],pmx_bytes()[:-8]):
+            with self.assertRaises(ValueError):
+                read_pmx(data)
+        info=read_pmx(pmx_bytes(parent=4))
+        self.assertEqual(ancestry(info["rig"],2),[0,1,4,2])
+
     def test_auto_ignores_accessories_and_unweighted_leaves(self):
         rig = read_pmx(pmx_bytes())["rig"]
         rig[3].update(vertices=0,rigid=[])
@@ -368,6 +375,27 @@ class CliTests(unittest.TestCase):
             result=main([str(a) for a in args])
         self.assertEqual(result,0 if ok else 2, (out.getvalue(),err.getvalue()))
         return json.loads(out.getvalue()) if ok else err.getvalue()
+
+    def test_translation_loss_preview_and_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mdl,body,out,plan=[Path(tmp)/n for n in ("a.pmx","b.vmd","c.vmd","p.json")]
+            mdl.write_bytes(pmx_bytes())
+            raw=motion(extra=[dict(name="髪1",frame=f,pos=[v,0,0]) for f,v in [(8,1),(9,0),(10,-.1)]]+
+                             [dict(name="髪2",frame=9,pos=[0,0,1])])
+            body.write_bytes(raw)
+            cmd=["bake",mdl,body,"--physics-off","--replace","-o",out]
+            self.assertEqual(self.invoke(*cmd,"--dry-run")["translation_loss"],[])
+            preview=self.invoke(*cmd,"--merge","--dry-run")
+            self.assertFalse(out.exists())
+            self.assertEqual(preview["translation_loss"],[dict(bone="髪1",count=2,frames=[8,10]),
+                                                         dict(bone="髪2",count=1,frames=[9])])
+            self.assertTrue(any("位移" in x for x in preview["warnings"]))
+            plan.write_text('{"chains":[],"chains":[]}',encoding="utf-8")
+            self.assertIn("Duplicate",self.invoke(*cmd,"--merge","--plan",plan,ok=False))
+            self.assertFalse(out.exists())
+            self.assertEqual(preview["translation_loss"],self.invoke(*cmd,"--merge")["translation_loss"])
+            self.assertEqual(body.read_bytes(),raw)
+            self.assertFalse(any(any(p) for _,p,_,_ in actor(out.read_bytes())[3]["髪1"]))
 
     def test_inspect_follow_and_bake_new_paths_only(self):
         with tempfile.TemporaryDirectory() as d:

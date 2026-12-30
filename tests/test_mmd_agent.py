@@ -28,6 +28,17 @@ class AgentTests(unittest.TestCase):
         self.assertTrue(r["capabilities"]["offline_asset_audit"])
         self.assertIsInstance(r["ffmpeg"]["encoders_present"], dict)
 
+    def test_registry_candidate_validation(self):
+        from unittest.mock import patch
+        with patch.object(Path,"is_file",return_value=True), patch.object(AGENT,"_run") as run:
+            resolve=AGENT.registered_blender
+            for label,location in [("Other","D:/app"),("Blender","./app"),
+                                   ("Blender",r"\\remote\share"),("Blender","D:/a/../app"),
+                                   ("Blender",None),("Blender","D:/x.exe /quiet")]:
+                self.assertIsNone(resolve(label,location))
+            self.assertEqual(resolve("Blender 4.5 LTS","D:/app"),Path("D:/app")/"blender.exe")
+            run.assert_not_called()
+
     def test_init_record_status_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td) / "proj"

@@ -8,7 +8,7 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mmd_probe import model, motion
+from mmd_probe import model, motion, target_counts, unique_fields
 from vmd_toolkit import pack_bone_interp
 
 LINE = [20, 20, 107, 107]
@@ -80,6 +80,17 @@ def compile_plan(plan, mdl=None):
     if not is_cam and target == "カメラ・照明":
         raise ValueError("Reserved camera target")
     out = bytearray(b"Vocaloid Motion Data 0002".ljust(30,b"\0") + fixed(target,20))
+    counts = {k:target_counts(mdl,k) for k in ("bones","morphs","ik")} if mdl is not None else {}
+
+    def check_target(group, name):
+        if mdl is None:
+            return
+        n = counts[group][name]
+        if not n:
+            raise ValueError(f"Missing {group} target on model: {name}")
+        if n > 1:
+            raise ValueError(f"Ambiguous {group} target on model: {name} ({n} matches)")
+
     previous = {}
     for group in ("bones", "morphs", "camera", "lights", "shadow", "display_ik"):
         rows = plan.get(group, [])
@@ -96,8 +107,7 @@ def compile_plan(plan, mdl=None):
             seen.add(key)
             if named:
                 name = key[0]
-                if mdl is not None and name not in mdl[group]:
-                    raise ValueError(f"Missing {group} target on model: {name}")
+                check_target(group, name)
                 out += fixed(name,15)
             out += struct.pack("<I", f)
             if group == "bones":
@@ -140,8 +150,7 @@ def compile_plan(plan, mdl=None):
                     raise ValueError("ik must be an object")
                 out += struct.pack("<BI", boolean(row.get("visible",True)), len(ik))
                 for k,v in ik.items():
-                    if mdl is not None and k not in mdl["ik"]:
-                        raise ValueError(f"Unknown IK: {k}")
+                    check_target("ik", k)
                     out += fixed(k,15).ljust(20,b"\0") + bytes([boolean(v)])
     return out
 
@@ -150,12 +159,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("plan", type=Path)
     ap.add_argument("output", type=Path)
-    ap.add_argument("--model", type=Path, help="Require exact model bone/morph/IK names")
+    ap.add_argument("--model", type=Path, help="Require each used model bone/morph/IK name exactly once")
     args = ap.parse_args()
     if args.output.suffix.lower() != ".vmd":
         ap.error("Use a new .vmd output path")
     try:
-        data = compile_plan(json.loads(args.plan.read_text(encoding="utf-8-sig")),
+        data = compile_plan(json.loads(args.plan.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields),
                             model(args.model) if args.model else None)
         with args.output.open("xb") as dst:
             dst.write(data)

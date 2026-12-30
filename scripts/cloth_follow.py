@@ -529,7 +529,9 @@ def fit(model, plan):
         zone_ids.append(set(edits))
         changes.update(edits)
         reports.append(dict(name=name, **summary))
-    guard, limited, cancelled = limit_push(model, changes, plan.get("shape_guard", {}))
+    zones = {i: row["name"] for ids, row in zip(zone_ids, reports) for i in ids}
+    guard, limited, cancelled = limit_push(model, changes, plan.get("shape_guard", {}),
+                                            zone_by_vertex=zones)
     for ids, row in zip(zone_ids, reports):
         row.update(limited_vertices=len(ids & limited), cancelled_vertices=len(ids & cancelled))
         if ids & limited:

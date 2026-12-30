@@ -67,7 +67,47 @@ def worst_runs(frames, old, new):
     return sorted(runs, key=lambda r: (-r["peak_increase"], -r["samples"], r["start"]))[:5]
 
 
-def compare(before, after, *, reference=None):
+def clearance_stats(report, index, required):
+    """A numeric distance is measured. Null only establishes a lower bound at the scan radius."""
+    config = report["pairs"][index].get("clearance")
+    radius = config.get("limit_mm") if isinstance(config, dict) else None
+    if type(radius) not in (int,float) or not math.isfinite(radius) or radius <= 0:
+        radius = None
+    minimum = minimum_frame = active = None
+    unknown, runs = [], []
+    for row in report["series"]:
+        f, values = row["frame"], row.get("clearance_mm")
+        if radius is None or not isinstance(values,list) or len(values) != len(report["pairs"]):
+            unknown.append(f)
+            active = None
+            continue
+        mm = values[index]
+        if mm is None:
+            if radius < required:
+                unknown.append(f)
+            active = None
+            continue
+        if type(mm) not in (float,int) or not math.isfinite(mm) or not 0 <= mm <= radius+1e-6:
+            raise ValueError(f"invalid clearance at frame {f}, pair {index}")
+        if minimum is None or mm < minimum:
+            minimum, minimum_frame = mm, f
+        if mm >= required:
+            active = None
+            continue
+        if active is None:
+            active = dict(start=f,end=f,samples=0)
+            runs.append(active)
+        active["end"] = f
+        active["samples"] += 1
+    return dict(status="insufficient" if runs else "unknown" if unknown else "pass",
+                limit_mm=radius, minimum_mm=minimum, minimum_frame=minimum_frame,
+                first_below=runs[0]["start"] if runs else None, runs=runs, unknown_frames=unknown)
+
+
+def compare(before, after, *, reference=None, min_clearance_mm=None):
+    if min_clearance_mm is not None and (type(min_clearance_mm) not in (int,float)
+            or not math.isfinite(min_clearance_mm) or min_clearance_mm <= 0):
+        raise ValueError("min_clearance_mm must be a finite positive number")
     spec, a = read_series(before)
     other, b = read_series(after)
     if spec != other or a.keys() != b.keys():
@@ -100,11 +140,23 @@ def compare(before, after, *, reference=None):
                             improved_samples=sum(y < x for x, y in zip(old, new)),
                             increased_frames=rose, new_hit_frames=first,
                             worst_increases=worst_runs(frames, old, new)))
-    return dict(start=start, end=end, substeps=sub, samples=len(frames), pairs=results,
+    result = dict(start=start, end=end, substeps=sub, samples=len(frames), pairs=results,
                 verified_reference=reference,
                 any_increase=any(item["increased_frames"] for item in results),
                 review=any(item["after"]["total"] for item in results),
                 metric="Intersecting triangle pairs at sampled times. Verify same animation and physics.")
+    if min_clearance_mm is not None:
+        indices = {pair:i for i,pair in enumerate(b)}
+        for i, item in enumerate(results):
+            j = indices[tuple(item["regions"])]
+            item["clearance"] = dict(before=clearance_stats(before,i,min_clearance_mm),
+                                     after=clearance_stats(after,j,min_clearance_mm))
+        rows = [p["clearance"]["after"] for p in results]
+        states = {p["status"] for p in rows}
+        result["clearance"] = dict(required_mm=min_clearance_mm,
+            status="insufficient" if "insufficient" in states else "unknown" if "unknown" in states else "pass",
+            has_unknown=any(p["unknown_frames"] for p in rows))
+    return result
 
 
 def main(argv=None):
@@ -113,10 +165,11 @@ def main(argv=None):
     p.add_argument("after", type=Path)
     p.add_argument("-o", "--output", type=Path, help="new JSON report")
     p.add_argument("--reference", help="require identical sampled world coordinates for this body region")
+    p.add_argument("--min-clearance-mm", type=float, help="independent minimum gap required at every sample")
     args = p.parse_args(argv)
     try:
         report = compare(*(json.loads(path.read_text(encoding="utf-8-sig"))
-                           for path in (args.before, args.after)), reference=args.reference)
+                           for path in (args.before, args.after)), reference=args.reference, min_clearance_mm=args.min_clearance_mm)
         text = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)
         if args.output:
             if args.output.suffix.lower() != ".json":

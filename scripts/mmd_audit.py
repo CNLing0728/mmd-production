@@ -166,6 +166,8 @@ def inspect_pmx(path: Path, asset_root: Path | None = None) -> dict[str, Any]:
 
     return {
         "kind": "pmx",
+        "scan_depth": "through_material_count",
+        "structure_complete_checked": False,
         "path": str(path.resolve()),
         "version": round(version, 3),
         "model_name": model_name,
@@ -273,6 +275,7 @@ def print_human(report: dict[str, Any]) -> None:
             print(f"[PMX] {a['path']}")
             print(f"      {a['model_name']} / {a['model_name_en']}  v{a['version']}  "
                   f"编码 {a['encoding']}")
+            print("      快扫至材质数量，未检查后续结构、父链或文件尾")
             print(f"      顶点 {a['vertices']}  三角面 {a['triangles']}  "
                   f"材质 {a['materials']}  贴图引用 {a['textures']}")
             for m in a["missing_textures"]:

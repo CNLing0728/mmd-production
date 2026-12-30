@@ -34,11 +34,7 @@ HEAD = {"頭", "头", "head", "j_bip_c_head", "bip01 head", "mixamorig:head"}
 
 
 def read_pmx(data):
-    info = pmx(Reader(BytesIO(data)), rig=True)[0]
-    rig = info["rig"]
-    for i in range(len(rig)):
-        ancestry(rig, i)
-    return info
+    return pmx(Reader(BytesIO(data)), rig=True)[0]
 
 
 def ancestry(rig, i):

@@ -58,6 +58,35 @@ def sjis(raw):
     return raw.split(b"\0", 1)[0].decode("cp932", "replace")
 
 
+def validate_parents(parents):
+    """Validate a forest in linear time, including forward references and deep chains."""
+    n = len(parents)
+    state = bytearray(n)  # 0 unseen, 1 on this chain, 2 already proved to reach a root
+    for start in range(n):
+        if state[start]:
+            continue
+        node = start
+        while node != -1 and not state[node]:
+            state[node] = 1
+            parent = parents[node]
+            if not -1 <= parent < n:
+                raise ValueError(f"PMX 骨 {node} 的父骨索引 {parent} 越界，骨总数 {n}")
+            node = parent
+        if node != -1 and state[node] == 1:
+            raise ValueError(f"PMX 父骨循环，涉及骨索引 {node}，父骨 {parents[node]}")
+        node = start
+        while node != -1 and state[node] == 1:
+            state[node] = 2
+            node = parents[node]
+
+
+def validate_header(version, h):
+    if not math.isfinite(version) or min(abs(version - x) for x in (2, 2.1)) > 0.001:
+        raise ValueError("Expected PMX 2.0 or 2.1")
+    if len(h) < 8 or h[0] > 1 or h[1] > 4 or any(k not in (1, 2, 4) for k in h[2:8]):
+        raise ValueError("Invalid PMX global data")
+
+
 def pmx(r, *, rig=False, geometry=None):
     """Collect optional mesh buffers. Supply spans=[] to record editable PMX vertex offsets."""
     if geometry is not None and not rig:
@@ -65,11 +94,8 @@ def pmx(r, *, rig=False, geometry=None):
     if r.read(4) != b"PMX ":
         raise ValueError("Missing PMX signature")
     version = r.num("f")
-    if not math.isfinite(version) or min(abs(version - x) for x in (2, 2.1)) > 0.001:
-        raise ValueError("Expected PMX 2.0 or 2.1")
     h = r.read(r.num("B"))
-    if len(h) < 8 or h[0] > 1 or h[1] > 4 or any(k not in (1, 2, 4) for k in h[2:8]):
-        raise ValueError("Invalid PMX global data")
+    validate_header(version, h)
     r.encoding = ("utf-16-le", "utf-8")[h[0]]
     uv, vi, ti, mi, bi, fi, ri = h[1:8]
     title, english = r.string(), r.string()
@@ -195,6 +221,8 @@ def pmx(r, *, rig=False, geometry=None):
                 r.skip(bi)
                 if r.num("B"):
                     r.skip(24)
+    if rig:
+        validate_parents([bone["parent"] for bone in rig_bones])
     morphs, kinds = [], collections.Counter()
     ms = [fi+4, vi+12, bi+28] + [vi+16]*5 + [mi+113, fi+4, ri+25]
     for _ in range(r.count(14)):
@@ -230,8 +258,12 @@ def pmx(r, *, rig=False, geometry=None):
         r.string()
         r.string()
         r.skip(1 + ri * 2 + 96)
-    soft = r.count() if version > 2.05 and r.remaining() >= 4 else None
+    if version > 2.05 and r.remaining() < 4:
+        raise ValueError("Truncated PMX 2.1: missing soft body count")
+    soft = r.count() if version > 2.05 else None
     info = dict(version=round(version, 1), encoding=r.encoding, name=title, english_name=english,
+                scan_depth="through_soft_body_count" if soft is not None else "through_joints",
+                parents_checked=rig,
                 vertices=nv, triangles=nind//3, weights=dict(weights), materials=materials,
                 bones=bones, ik=ik, morphs=morphs, morph_types=dict(kinds),
                 rigid_modes=dict(modes), rigids=sum(modes.values()), joints=joints,
@@ -410,13 +442,27 @@ def editable_motion(source, *, on_key=None):
     return info
 
 
+def unique_fields(pairs):
+    fields = {}
+    for name, value in pairs:
+        if name in fields:
+            raise ValueError(f"Duplicate JSON field: {name!r}")
+        fields[name] = value
+    return fields
+
+
+def target_counts(mdl, field):
+    return collections.Counter(mdl.get(field, ()))
+
+
 def match_names(data, mdl):
     report = {}
     for sec, field, limit in [("bones","bones",15), ("morphs","morphs",15), ("display_ik","ik",20)]:
         tracks = data["sections"].get(sec,{})
         if not tracks.get("names"):
             continue
-        full = set(mdl[field])
+        counts = target_counts(mdl, field)
+        full = set(counts)
         variants = collections.defaultdict(set)
         normalize = lambda s: unicodedata.normalize("NFKC", s).casefold()
         for n in full:
@@ -426,7 +472,9 @@ def match_names(data, mdl):
             except UnicodeError:
                 pass
         missing = sorted(set(tracks["names"]) - full)
-        report[sec] = dict(exact=len(tracks["names"])-len(missing), missing=missing,
+        ambiguous = sorted(n for n in tracks["names"] if counts[n] > 1)
+        exact = len(tracks["names"])-len(missing)
+        report[sec] = dict(exact=exact, unique=exact-len(ambiguous), ambiguous=ambiguous, missing=missing,
                            missing_active=sorted(set(missing).intersection(tracks["active"])),
                            candidates={n:sorted(variants[normalize(n)]) for n in missing if normalize(n) in variants},
                            decoding_issues=[n for n in tracks["names"] if "\ufffd" in n or not n])

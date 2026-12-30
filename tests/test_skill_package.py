@@ -53,6 +53,15 @@ class SkillPackageTests(unittest.TestCase):
         ):
             self.assertTrue((ROOT / rel).is_file(), rel)
 
+    def test_request_boundaries_are_explicit(self):
+        doc=(ROOT/"SKILL.md").read_text(encoding="utf8")
+        intro=doc.split("---",2)[1]
+        for scope in ("三维人形","Blender/FBX","统计学 MMD","普通二维分镜"):
+            self.assertIn(scope,intro)
+        for tokens in (("只查原因","不改模型"),("只预检 VMD","mmd_probe.py","不写"),
+                       ("同材质","左右袖","dominant_bones"),("至少留 2 mm","--min-clearance-mm 2","unknown")):
+            self.assertTrue(any(all(t in line for t in tokens) for line in doc.splitlines()),tokens)
+
     def test_markdown_code_fences_balanced(self) -> None:
         md = [ROOT / "SKILL.md", *sorted((ROOT / "references").glob("*.md")),
               *sorted((ROOT / "templates").glob("*.md"))]

@@ -95,6 +95,69 @@ class ClothTests(unittest.TestCase):
                 self.assertAlmostEqual(b.skin[3][1],.2,places=6)
                 self.assertEqual(r["output_sha256"],b.sha)
 
+    def test_parent_check_before_fit(self):
+        def with_parents(changes):
+            data = bytearray(pmx_fixture())
+            for index, parent in changes.items():
+                label = ["base","arm","布","hem"][index].encode()
+                tag = struct.pack("<i",len(label)) + label + bytes(16)
+                struct.pack_into("<b", data, data.index(tag)+len(tag), parent)
+            return bytes(data)
+        for change in ({1:1}, {0:1,1:0}, {1:99}, {1:-2}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError,"[01]"):
+                Model(with_parents(change))
+        data, _ = fit(Model(with_parents({0:1})), PLAN)
+        self.assertEqual(Model(data).info["rig"][0]["parent"], 1)
+
+    def test_tail_counts_and_scan_depth(self):
+        from mmd_audit import inspect_pmx as quick
+        from pmx_inspector import inspect_pmx as deep
+        from mmd_probe import model
+        v21 = pmx_fixture()
+        v20 = v21[:4]+struct.pack("<f",2.)+v21[8:-4]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"sample.pmx"
+            for data, expected in ((v20,None),(v21,0)):
+                path.write_bytes(data)
+                self.assertEqual(Model(data).info["soft_bodies_count_only"],expected)
+                self.assertEqual(deep(path)["soft_bodies_count_only"],expected)
+                self.assertEqual(quick(path)["scan_depth"],"through_material_count")
+            for data in (v21[:-4],v21[:-8],v20[:-4],v20[:-8]):
+                path.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    Model(data)
+                with self.assertRaises((ValueError,EOFError)):
+                    deep(path)
+                with self.assertRaises(ValueError):
+                    model(path)
+
+    def test_inspector_rejects_invalid_pmx_header(self):
+        from pmx_inspector import inspect_pmx
+        data=pmx_fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"invalid.pmx"
+            for offset,field in [(4,struct.pack("<f",float("nan"))),(4,struct.pack("<f",2.04)),
+                                 (8,bytes([3])),(10,bytes([5])),(11,bytes([0]))]:
+                with self.subTest(offset=offset), self.assertRaises(ValueError):
+                    path.write_bytes(data[:offset]+field+data[offset+len(field):])
+                    inspect_pmx(path)
+
+    def test_deep_parent_chain_and_read_only_diagnostic(self):
+        from mmd_probe import validate_parents
+        from pmx_inspector import inspect_pmx
+        chain=list(range(1,50000))+[-1]
+        validate_parents(chain)
+        chain[-1]=0
+        with self.assertRaisesRegex(ValueError,"循环"):
+            validate_parents(chain)
+        data=bytearray(pmx_fixture())
+        data[data.index(b"arm"+bytes(16))+19]=99
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"bad.pmx"
+            path.write_bytes(data)
+            self.assertTrue(any("[PARENT]" in h and "99" in h for h in inspect_pmx(path)["hazards"]))
+            self.assertEqual(path.read_bytes(),data)
+
     def test_protect_dynamic_rigid_and_child(self):
         for mode in [1,2]:
             a,b,r=self.run_fit(kind=1,mode=mode)
@@ -348,6 +411,58 @@ class ZonedClothTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fit(self.m,{**PLAN,**options})
 
+    def test_retain_area_after_round_trip(self):
+        base = Model(pmx_fixture())
+        points = [(-.7,.1,.05), (.3,.1,.05), (-.2,.1,-.05)]
+        m = Model(base.rewrite({i:(None,p) for i,p in enumerate(points,3)}))
+        plan = dict(body=["skin"],radius=.2,gap=.05,max_push=.09999,strength=1.,
+                    zones=[dict(name="fold",cloth=["cloth"])])
+        for limit in (.25,.51,1.):
+            data, r = fit(m, dict(plan,shape_guard={"min_area_ratio":limit}))
+            guard = r["shape_guard"]
+            self.assertLess(guard["proposed"]["min_area_ratio"], .001)
+            self.assertEqual(guard["proposed"]["area_violations"], 1)
+            self.assertEqual(guard["proposed"]["min_area_face"]["zones"], ["fold"])
+            self.assertEqual(guard["proposed"]["min_area_face"]["vertex_indices"], [3,4,5])
+            self.assertEqual(guard["applied"]["outside_limits"], 0)
+            # Base is horizontal and unchanged. Only vertex 5 changes height.
+            after = Model(data)
+            ratio = (after.pos[3][2]-after.pos[5][2])/(m.pos[3][2]-m.pos[5][2])
+            self.assertGreaterEqual(ratio,limit)
+            self.assertAlmostEqual(guard["applied"]["min_area_ratio"],ratio)
+            self.assertGreater(r["limited_vertices"],0)
+            self.assertEqual(r["rebound"],3)
+        for x in (True, 0, -1, 1.01, float("nan")):
+            with self.assertRaises(ValueError):
+                fit(m,dict(plan,shape_guard={"min_area_ratio":x}))
+
+    def test_area_rigid_translation_thin_and_zero(self):
+        from cloth_shape import limit_push
+        from types import SimpleNamespace
+        for height in (1., 2.**-32, 0.):  # exact even after float32 encoding
+            m=SimpleNamespace(pos=[(0.,0.,0.),(1.,0.,0.),(.5,height,0.)],parts=[[(0,1,2)]])
+            edits={i:(None,(x,y,1.)) for i,(x,y,z) in enumerate(m.pos)}
+            guard,limited,_=limit_push(m,edits,{})
+            self.assertEqual(guard["original_degenerate_faces"],int(not height))
+            self.assertFalse(limited)
+            self.assertEqual(guard["applied"]["min_area_ratio"],1. if height else None)
+            self.assertEqual(guard["applied"]["outside_limits"],0)
+
+    def test_area_limits_split_seam_and_preserves_second_island(self):
+        from types import SimpleNamespace
+        from cloth_shape import limit_push
+        m = SimpleNamespace(pos=[(0,0,0),(2,0,0),(1,.125,0),(1,.125,0),
+                                 (3,0,0),(4,0,0),(3,1,0)],parts=[[(0,1,2)],[(4,5,6)]])
+        edits={i:(b"skin",(1,.00001,0)) for i in (2,3)}
+        edits.update({i:(None,(x,y,1)) for i,(x,y,z) in enumerate(m.pos) if i>=4})
+        guard,limited,_=limit_push(m,edits,{})
+        self.assertEqual(guard["proposed"]["area_violations"],1)
+        self.assertEqual(limited,{2,3})
+        self.assertEqual(edits[2],edits[3])
+        self.assertEqual(edits[2][0],b"skin")
+        self.assertGreaterEqual(guard["applied"]["min_area_ratio"],.25)
+        self.assertTrue(all(edits[i][1][2]==1 for i in (4,5,6)))
+
     def test_fold_and_collapsed_triangle_are_limited(self):
         from cloth_shape import limit_push
         for p in [(0.,0.,-.05),self.m.pos[4]]:
@@ -426,6 +541,53 @@ class CompareTests(unittest.TestCase):
                     regions={"A":r.copy(), "B":r.copy(), "C":r.copy()},
                     pairs=[dict(regions=["A","B"]), dict(regions=["A","C"])],
                     series=[dict(frame=1+i/2, pair_counts=row) for i,row in enumerate(data)])
+
+    def test_clearance_by_name_and_subframe(self):
+        from cloth_compare import compare
+        a,b=(self.report([[0,0]]*3) for _ in range(2))
+        b["pairs"].reverse()
+        for report in (a,b):
+            for pair in report["pairs"]:
+                pair["clearance"]={"limit_mm":5}
+            for row in report["series"]:
+                row["clearance_mm"]=[3,None]
+        b["pairs"][1]["regions"].reverse()
+        for row,n in zip(b["series"],[2,1,.5]):
+            row["clearance_mm"]=[None,n]
+        self.assertNotIn("clearance",compare(a,b))
+        r=compare(a,b,min_clearance_mm=2)
+        self.assertFalse(r["review"] or r["any_increase"])
+        self.assertEqual(r["clearance"]["status"],"insufficient")
+        p=r["pairs"][0]["clearance"]
+        self.assertEqual(p["before"]["minimum_mm"],3)
+        self.assertEqual(p["after"]["minimum_mm"],.5)
+        self.assertEqual(p["after"]["first_below"],1.5)
+        self.assertEqual(p["after"]["runs"],[dict(start=1.5,end=2,samples=2)])
+        self.assertEqual(r["pairs"][1]["clearance"]["after"]["status"],"pass")
+
+    def test_unknown_clearance_and_threshold(self):
+        from cloth_compare import compare
+        a=self.report([[0,0]]*3)
+        def check():
+            return compare(a,a,min_clearance_mm=2)["pairs"][0]["clearance"]["after"]
+        self.assertEqual(check()["status"],"unknown")
+        for item in a["pairs"]:
+            item["clearance"]={"limit_mm":1}
+        for row in a["series"]:
+            row["clearance_mm"]=[None,None]
+        self.assertEqual(check()["unknown_frames"],[1,1.5,2])
+        a["pairs"][0]["clearance"]["limit_mm"]=2
+        self.assertIsNone(check()["minimum_mm"])
+        self.assertEqual(check()["status"],"pass")
+        a["series"][1].pop("clearance_mm")
+        self.assertEqual(check()["status"],"unknown")
+        for i in (0,2):
+            a["series"][i]["clearance_mm"]=[1,None]
+        self.assertEqual(len(check()["runs"]),2)
+        self.assertEqual(check()["unknown_frames"],[1.5])
+        for t in (0,-1,True,float("nan"),float("inf")):
+            with self.assertRaises(ValueError):
+                compare(a,a,min_clearance_mm=t)
 
     def test_match_by_names_and_new_hits(self):
         from cloth_compare import compare

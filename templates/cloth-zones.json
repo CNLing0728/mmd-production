@@ -5,7 +5,8 @@
   "min_dot": 0.1,
   "shape_guard": {
     "max_angle_deg": 50,
-    "max_edge_ratio": 1.6
+    "max_edge_ratio": 1.6,
+    "min_area_ratio": 0.25
   },
   "zones": [
     {

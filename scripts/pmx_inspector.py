@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from mmd_probe import texture_status
+from mmd_probe import texture_status, validate_header, validate_parents
 
 REQUIRED_STANDARD_BONES = [
     "センター",
@@ -84,13 +84,15 @@ class PmxReader:
         return vals
 
     def skip(self, n: int) -> None:
-        if self.offset + n > len(self.data):
+        if n < 0 or self.offset + n > len(self.data):
             raise EOFError(f"Unexpected EOF at offset {self.offset} skipping {n} bytes")
         self.offset += n
 
     def read_text(self) -> str:
         (byte_len,) = self.read_fmt("<i")
-        if byte_len <= 0:
+        if byte_len < 0:
+            raise ValueError("Negative PMX string length")
+        if byte_len == 0:
             return ""
         raw = self.data[self.offset : self.offset + byte_len]
         self.skip(byte_len)
@@ -117,6 +119,7 @@ def inspect_pmx(path: Path, asset_root: Path | None = None) -> Dict[str, Any]:
 
     (globals_count,) = r.read_fmt("<B")
     g = r.read_fmt(f"<{globals_count}B")
+    validate_header(version, g)
     r.encoding = "utf-16-le" if g[0] == 0 else "utf-8"
     r.add_uv = g[1]
     r.idx_sizes = {
@@ -210,13 +213,14 @@ def inspect_pmx(path: Path, asset_root: Path | None = None) -> Dict[str, Any]:
     # 5. Bones
     (bone_count,) = r.read_fmt("<i")
     bone_names: List[str] = []
+    parents = []
     ik_bone_count = 0
     for _ in range(bone_count):
         b_jp = r.read_text()
         _b_en = r.read_text()
         bone_names.append(b_jp)
         r.skip(12)  # pos vec3
-        _parent = r.read_index("bone")
+        parents.append(r.read_index("bone"))
         r.skip(4)  # transform layer
         (flags,) = r.read_fmt("<H")
         if flags & 0x0001:
@@ -286,38 +290,40 @@ def inspect_pmx(path: Path, asset_root: Path | None = None) -> Dict[str, Any]:
     rigid_body_count = 0
     rb_modes = {0: 0, 1: 0, 2: 0}
     unlinked_rbs: List[str] = []
-    if r.offset + 4 <= len(raw):
-        (rigid_body_count,) = r.read_fmt("<i")
-        for _ in range(rigid_body_count):
-            rb_jp = r.read_text()
-            _rb_en = r.read_text()
-            rb_bone = r.read_index("bone")
-            if rb_bone < 0 or rb_bone >= bone_count:
-                unlinked_rbs.append(rb_jp)
-            r.skip(1 + 2 + 1 + 12 + 12 + 12 + 20)  # group, mask, shape, size, pos, rot, 5 floats
-            (phys_mode,) = r.read_fmt("<B")
-            rb_modes[phys_mode] = rb_modes.get(phys_mode, 0) + 1
+    (rigid_body_count,) = r.read_fmt("<i")
+    if rigid_body_count < 0:
+        raise ValueError("Negative PMX rigid body count")
+    for _ in range(rigid_body_count):
+        rb_jp = r.read_text()
+        _rb_en = r.read_text()
+        rb_bone = r.read_index("bone")
+        if rb_bone < 0 or rb_bone >= bone_count:
+            unlinked_rbs.append(rb_jp)
+        r.skip(1 + 2 + 1 + 12 + 12 + 12 + 20)  # group, mask, shape, size, pos, rot, 5 floats
+        (phys_mode,) = r.read_fmt("<B")
+        rb_modes[phys_mode] = rb_modes.get(phys_mode, 0) + 1
 
     # 9. Joints
     joint_count = 0
     crash_joints: List[str] = []
     unlocked_pos_joints: List[str] = []
-    if r.offset + 4 <= len(raw):
-        (joint_count,) = r.read_fmt("<i")
-        for _ in range(joint_count):
-            j_jp = r.read_text()
-            _j_en = r.read_text()
-            (j_type,) = r.read_fmt("<B")
-            rb_a = r.read_index("rigidbody")
-            rb_b = r.read_index("rigidbody")
-            if rb_a < 0 or rb_b < 0 or rb_a >= rigid_body_count or rb_b >= rigid_body_count:
-                crash_joints.append(f"{j_jp} (A={rb_a}, B={rb_b})")
-            vals = r.read_fmt("<24f")  # pos(3), rot(3), pmin(3), pmax(3), rmin(3), rmax(3), sp_p(3), sp_r(3)
-            pmin = vals[6:9]
-            pmax = vals[9:12]
-            max_stretch = max(abs(pmax[d] - pmin[d]) for d in range(3))
-            if max_stretch > 0.5:
-                unlocked_pos_joints.append(f"{j_jp} (stretch={max_stretch:.2f})")
+    (joint_count,) = r.read_fmt("<i")
+    if joint_count < 0:
+        raise ValueError("Negative PMX joint count")
+    for _ in range(joint_count):
+        j_jp = r.read_text()
+        _j_en = r.read_text()
+        (j_type,) = r.read_fmt("<B")
+        rb_a = r.read_index("rigidbody")
+        rb_b = r.read_index("rigidbody")
+        if rb_a < 0 or rb_b < 0 or rb_a >= rigid_body_count or rb_b >= rigid_body_count:
+            crash_joints.append(f"{j_jp} (A={rb_a}, B={rb_b})")
+        vals = r.read_fmt("<24f")  # pos(3), rot(3), pmin(3), pmax(3), rmin(3), rmax(3), sp_p(3), sp_r(3)
+        pmin = vals[6:9]
+        pmax = vals[9:12]
+        max_stretch = max(abs(pmax[d] - pmin[d]) for d in range(3))
+        if max_stretch > 0.5:
+            unlocked_pos_joints.append(f"{j_jp} (stretch={max_stretch:.2f})")
 
     bone_set = set(bone_names)
     morph_set = set(morph_names)
@@ -325,7 +331,16 @@ def inspect_pmx(path: Path, asset_root: Path | None = None) -> Dict[str, Any]:
     missing_semi_bones = [b for b in RECOMMENDED_SEMI_STANDARD_BONES if b not in bone_set]
     missing_core_morphs = [m for m in CORE_FACIAL_MORPHS if m not in morph_set]
 
+    soft = r.read_fmt("<i")[0] if version > 2.05 else None
+    if soft is not None and soft < 0:
+        raise ValueError("Negative PMX soft body count")
     hazards: List[str] = []
+    if soft or r.offset != len(raw):
+        hazards.append(f"[TAIL] Soft bodies not parsed ({soft}), {len(raw)-r.offset} unread bytes")
+    try:
+        validate_parents(parents)
+    except ValueError as exc:
+        hazards.append(f"[PARENT] {exc}")
     if crash_joints:
         hazards.append(f"[CRITICAL CRASH] {len(crash_joints)} Joint(s) have invalid/empty RigidBody A/B references: {crash_joints[:5]}")
     if zero_normals > 0:
@@ -346,6 +361,9 @@ def inspect_pmx(path: Path, asset_root: Path | None = None) -> Dict[str, Any]:
     return {
         "file": str(path),
         "pmx_version": round(version, 2),
+        "scan_depth": "through_soft_body_count" if soft is not None else "through_joints",
+        "soft_bodies_count_only": soft,
+        "unread_bytes": len(raw) - r.offset,
         "encoding": r.encoding,
         "model_name_jp": name_jp,
         "model_name_en": name_en,
@@ -393,13 +411,17 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("--asset-root", type=Path, help="Explicit shared texture root")
     args = parser.parse_args(argv)
 
-    report = inspect_pmx(Path(args.input), args.asset_root)
+    try:
+        report = inspect_pmx(Path(args.input), args.asset_root)
+    except (OSError, ValueError, EOFError, struct.error, IndexError, KeyError) as exc:
+        parser.error(str(exc))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0
 
     print(f"=== PMX Model Audit: {report['file']} ===")
     print(f"Model Name : {report['model_name_jp']} / {report['model_name_en']} (PMX v{report['pmx_version']}, {report['encoding']})")
+    print(f"Scan depth : {report['scan_depth']}, {report['unread_bytes']} unread bytes")
     g = report["geometry"]
     print(f"Geometry   : {g['vertices']:,} verts, {g['triangles']:,} tris | Skinning: {g['skinning_breakdown']}")
     mt = report["materials_and_textures"]

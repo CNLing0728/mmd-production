@@ -49,3 +49,9 @@ python -X utf8 -B scripts/mmd_probe.py --model "D:/show/actor/actor.pmx" --stage
 把 VMD 原点设在工程帧 `F0`。原生键 `k` 的时间为 `k/30` 秒，目标帧为 `F0 + k × fps / 30`。避免逐个向下取整累积误差。画面含首尾时长度为 `end-start+1` 帧，音频覆盖需 `ceil(采样数 × fps / 采样率)` 帧。保留非整数帧供宿主插值，交付时按目标时间采样。
 
 例：最后一个键为 714，时间为 23.8 秒。在 60 fps、首帧为 1 的时间线落在第 1429 帧。若 WAV 为 1,051,710 个采样帧、44,100 Hz，完整覆盖需 1431 帧。保留末姿两帧可避免吞尾音。若有 15 个原生帧的预滚，60 fps 下可见首帧是 31，声音也从 31 开始，成片只取 31–1461。先对开头、段中、结尾三处重拍，固定偏差改整体起点，逐渐漂移查 fps、变速和曲目版本，中途突变查剪辑点。
+
+## 看清预检覆盖范围
+
+- `mmd_audit.py` 的 PMX 快扫到材质数量，`scan_depth=through_material_count`。零错误不能证明后续骨架、刚体、关节和软体段完整。
+- `mmd_probe.py` 及 `pmx_inspector.py` 的 PMX 2.0 读至关节，2.1 至软体计数，核对 `scan_depth` 和 `unread_bytes`。2.0 的 `soft_bodies_count_only=null` 表示无此字段。2.1 的 0 是实际读数，缺计数则报错，非零计数不代表已解析软体内容。详查的 `hazards` 会列父链异常，普通轨道匹配时 `parents_checked=false`。衣物和发丝写回路径先验证父链。
+- `mmd_probe.py --model ... --motion ... --names` 按骨、表情和 IK 分别报告匹配。`exact` 统计原名存在的轨道，包含重名。`unique` 统计唯一命中，`ambiguous` 列出有歧义的原名。缺失轨和可能的别名需逐一确认。

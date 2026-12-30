@@ -117,11 +117,43 @@ def steam_blenders(steam: Path) -> list[Path]:
     return [p for p in candidates if p.is_file()]
 
 
+def registered_blender(label, location):
+    """Read only a local installation directory, never a command line or an icon."""
+    if not isinstance(label,str) or not re.fullmatch(r"Blender(?:\s+\d[\d.]*(?:\s+LTS)?)?",label.strip(),re.I):
+        return None
+    if not isinstance(location,str) or not re.fullmatch(r'[a-zA-Z]:[\\/][^:*?"<>|\x00-\x1f]*',location):
+        return None
+    if any(part.endswith((".", " ")) for part in re.split(r"[\\/]",location)):
+        return None
+    file = Path(location) / "blender.exe"
+    return file if file.is_file() else None
+
+
+def uninstall_blenders(reg):
+    path = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+    for hive in (reg.HKEY_LOCAL_MACHINE, reg.HKEY_CURRENT_USER):
+        for view in (reg.KEY_WOW64_64KEY, reg.KEY_WOW64_32KEY):
+            try:
+                with reg.OpenKey(hive, path, 0, reg.KEY_READ | view) as root:
+                    for i in range(reg.QueryInfoKey(root)[0]):
+                        try:
+                            with reg.OpenKey(root, reg.EnumKey(root,i)) as key:
+                                label = reg.QueryValueEx(key,"DisplayName")[0]
+                                location = reg.QueryValueEx(key,"InstallLocation")[0]
+                            file = registered_blender(label,location)
+                            if file:
+                                yield file
+                        except OSError:
+                            continue
+            except OSError:
+                continue
+
+
 def windows_blender_candidates() -> list[Path]:
     if os.name != "nt":
         return []
     import winreg
-    found: list[Path] = []
+    found = list(uninstall_blenders(winreg))
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
             steam_path, _ = winreg.QueryValueEx(key, "SteamPath")

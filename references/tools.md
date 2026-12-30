@@ -35,7 +35,7 @@ python -B scripts/mmd_agent.py status "$P"
 
 已有 `mmd_state.json` 就用 `status`，不要重复初始化。目录按 `00_source` 原件、`10_work` 副本、`20_render` 预览和序列、`30_audio` 音源、`40_delivery` 交付、`90_logs` 检查结果分工。只写文档或读包时无需建项目。Windows 首先用 `Get-Command python.exe -All` 核对解释器，确认 `python --version` 可运行。遇到 WindowsApps 占位入口时，改用可信 Python 的绝对路径。
 
-`doctor` 会列出候选程序，包括 Windows 当前用户 Steam 目录及已登记的库。`blender_candidates_found` 表示找到候选，`blender_present` 表示已通过 PATH 或 `MMD_BLENDER` 配置运行路径。核实 `tools.blender` 的来源后，才把可信绝对路径放入当前进程的 `MMD_BLENDER` 并执行 `doctor --deep`。同样可指定 `MMD_FFMPEG` 和 `MMD_FFPROBE`。不要运行下载包里附带的同名程序。
+`doctor` 会列出候选程序，包括 Windows 当前用户 Steam 目录及已登记的库，也查用户与系统的 32/64 位卸载登记中 Blender 的本地安装目录。只把目录下存在的 `blender.exe` 列为候选，不执行卸载命令。`blender_candidates_found` 表示找到候选，`blender_present` 表示已通过 PATH 或 `MMD_BLENDER` 配置运行路径。核实 `tools.blender` 的来源后，才把可信绝对路径放入当前进程的 `MMD_BLENDER` 并执行 `doctor --deep`。同样可指定 `MMD_FFMPEG` 和 `MMD_FFPROBE`。不要运行下载包里附带的同名程序。
 
 `blender_probe_ok` 为 true 表示后台启动成功且返回了探测标记。为 false 时读 `blender_probe_error`，为 null 时没有执行测试。`mmd_tools_loaded` 只描述这次运行，实际导入时还要检查所需算子。编码器需[短片试编并解码](output.md)。
 

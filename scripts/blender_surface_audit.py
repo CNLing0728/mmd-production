@@ -378,6 +378,7 @@ def main():
     import bpy
     sys.dont_write_bytecode=True
     sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from mmd_probe import unique_fields
     from blender_common import cli
     ap=argparse.ArgumentParser(description=__doc__)
     choice=ap.add_mutually_exclusive_group(required=True)
@@ -399,7 +400,7 @@ def main():
             ap.error("--list 只列出对象，不接受采样选项")
         result=inventory(sc)
     else:
-        plan=json.loads(a.map.read_text("utf-8-sig"))
+        plan=json.loads(a.map.read_text("utf-8-sig"), object_pairs_hook=unique_fields)
         if not isinstance(plan,dict) or not isinstance(plan.get('mesh'),str):
             ap.error("JSON 必须含有默认 mesh 名称")
         obj=sc.objects.get(plan["mesh"])
